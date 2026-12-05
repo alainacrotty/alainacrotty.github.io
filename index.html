@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alaina Crotty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --ink: #171615;
+      --muted: #6C6861;
+      --line: #DFDBD2;
+      --accent: #3B342E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 5.5rem 1.5rem 6rem;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 3.1rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .bio {
+      font-size: 0.98rem;
+      color: var(--ink);
+      max-width: 560px;
+    }
+
+    .bio strong {
+      font-weight: 500;
+    }
+
+    section {
+      margin-top: 3rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .entry-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 1.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 3.5rem 1.25rem 4rem; }
+      h1 { font-size: 2.5rem; }
+      .entry { flex-direction: column; gap: 0.35rem; }
+      .entry-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Alaina Crotty</h1>
+      <div class="subtitle">Accounting &amp; Economics &middot; Emory University</div>
+      <p class="bio">
+        Sophomore pursuing a B.B.A. in Accounting (Goizueta Business School track) and a B.A. in Economics. Focused on <strong>corporate restructuring, tax strategy, valuation, and empirical financial research</strong>.
+      </p>
+    </header>
+
+    <section>
+      <h2>Selected Research &amp; Quantitative Work</h2>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Foreign Liabilities &amp; Financial Development</div>
+          <div class="entry-desc">Cross-country empirical analysis examining external debt structures and financial depth using World Bank GFDD and EWN datasets in Python.</div>
+        </div>
+        <div class="entry-meta">2026 &middot; <a href="#">Paper</a></div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">2008 Financial Crisis: Unrecorded Liabilities &amp; MBS</div>
+          <div class="entry-desc">Literature review analyzing off-balance-sheet vehicles, structural failures in mortgage-backed securities, and Lehman Brothers.</div>
+        </div>
+        <div class="entry-meta">2026 &middot; <a href="#">Review</a></div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Measuring Management Practices</div>
+          <div class="entry-desc">Statistical summary and comparative modeling of manufacturing and public-sector management scores via World Management Survey data.</div>
+        </div>
+        <div class="entry-meta">2026 &middot; <a href="#">Analysis</a></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Leadership &amp; Experience</h2>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Oxford Real Estate Advisory Group (OREAG)</div>
+          <div class="entry-desc">Treasurer &mdash; Managing club finances and leading bi-weekly real estate modeling tutorials and case studies.</div>
+        </div>
+        <div class="entry-meta">Present</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Virtue Ethics &amp; Agency Research</div>
+          <div class="entry-desc">Undergraduate Researcher &mdash; Qualitative coding and transcript synthesis on undergraduate agential development.</div>
+        </div>
+        <div class="entry-meta">Present</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">The Emory Wheel</div>
+          <div class="entry-desc">Copy Editor &mdash; Editing sports and campus reporting under AP style guidelines for print production.</div>
+        </div>
+        <div class="entry-meta">Present</div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+      <a href="mailto:your.email@emory.edu">Email</a>
+      <a href="#">Resume (PDF)</a>
+    </footer>
+  </main>
+</body>
+</html>
