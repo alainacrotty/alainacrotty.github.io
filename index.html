@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alaina Crotty</title>
-  <meta name="description" content="Alaina Crotty — B.B.A. Accounting & B.A. Economics at Emory University." />
+  <meta name="description" content="Alaina Crotty — Emory University ’29 ✦ B.B.A. Accounting & B.A. Economics" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F3F1EC;
       --ink: #191918;
-      --ink-muted: #5A5852;
-      --rule: rgba(25, 25, 24, 0.22);
+      --ink-muted: #5C5A54;
+      --rule: rgba(25, 25, 24, 0.18);
       --accent: #8C2D2B;
     }
 
@@ -26,41 +26,45 @@
     html {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
     }
 
     body {
       min-height: 100vh;
-      padding: clamp(28px, 5vw, 56px) clamp(24px, 6vw, 72px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 64px);
     }
 
-    /* Top Header Bar */
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
     .site-header {
-      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: clamp(56px, 9vh, 96px);
+      margin-bottom: clamp(48px, 7vh, 84px);
     }
 
     .monogram {
-      font-family: 'Archivo Narrow', sans-serif;
       font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
       color: var(--ink);
       text-decoration: none;
     }
 
     .top-nav {
       display: flex;
-      gap: clamp(18px, 3vw, 32px);
+      gap: clamp(18px, 2.5vw, 32px);
       font-size: 0.85rem;
-      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .top-nav a {
@@ -73,55 +77,55 @@
       color: var(--ink);
     }
 
-    /* Main Editorial Column */
-    .content-wrap {
-      width: 100%;
-      max-width: 680px;
-      margin-left: clamp(0px, 8vw, 120px);
+    /* Hero Split */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: start;
+      padding-bottom: clamp(64px, 10vh, 112px);
+    }
+
+    .hero-left {
+      padding-top: clamp(8px, 2vh, 24px);
     }
 
     h1 {
-      font-family: 'Archivo Narrow', sans-serif;
       font-weight: 700;
-      font-size: clamp(2.85rem, 6vw, 4.35rem);
-      line-height: 0.96;
-      letter-spacing: -0.02em;
+      font-size: clamp(3.1rem, 6.2vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .degree-line {
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
+    .subtitle {
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      font-weight: 400;
       color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-
-    .bio {
-      font-size: clamp(1rem, 1.35vw, 1.12rem);
-      line-height: 1.6;
-      color: var(--ink);
-      max-width: 560px;
       margin-bottom: clamp(36px, 5vh, 52px);
     }
 
-    /* Clean Underlined Vertical Index */
+    .subtitle .star {
+      color: var(--ink);
+      margin: 0 6px;
+      font-size: 0.85rem;
+    }
+
     .index-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 13px;
-      margin-bottom: clamp(48px, 7vh, 72px);
+      gap: 14px;
     }
 
     .index-list a {
-      font-size: 1.02rem;
+      font-size: clamp(1.05rem, 1.3vw, 1.18rem);
       font-weight: 400;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid rgba(25, 25, 24, 0.45);
       padding-bottom: 2px;
       transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
       display: inline-block;
@@ -130,27 +134,67 @@
     .index-list a:hover {
       color: var(--accent);
       border-bottom-color: var(--accent);
-      transform: translateX(3px);
+      transform: translateX(4px);
     }
 
-    /* Single Subtle Rule & Footer */
-    .bottom-rule {
+    /* Right Photo Frame */
+    .hero-media {
       width: 100%;
+      max-width: 480px;
+      justify-self: end;
+      padding-top: clamp(8px, 2vh, 24px);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* Divider & About Section */
+    .section-rule {
       border: none;
       border-top: 1px solid var(--rule);
-      margin-bottom: 20px;
+      margin-bottom: clamp(36px, 6vh, 56px);
     }
 
+    .about-section {
+      padding-bottom: clamp(48px, 8vh, 88px);
+    }
+
+    .about-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 5vw, 72px);
+      max-width: 1040px;
+    }
+
+    .about-grid p {
+      font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+      line-height: 1.68;
+      color: var(--ink);
+    }
+
+    /* Footer */
     .site-footer {
-      width: 100%;
-      max-width: 680px;
-      margin-left: clamp(0px, 8vw, 120px);
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
@@ -163,45 +207,76 @@
       color: var(--ink);
     }
 
-    @media (max-width: 720px) {
-      .content-wrap,
-      .site-footer {
-        margin-left: 0;
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-media {
+        max-width: 100%;
+        justify-self: start;
+        padding-top: 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
-    <nav class="top-nav" aria-label="Primary">
-      <a href="mailto:alaina.crotty@emory.edu">Contact</a>
-      <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </header>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="mailto:alaina.crotty@emory.edu">Contact</a>
+        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
 
-  <main class="content-wrap">
-    <h1>Alaina Crotty</h1>
-    <p class="degree-line">B.B.A. Accounting &amp; B.A. Economics</p>
-    <p class="bio">
-      Based in Atlanta and a proud U.S.-Irish dual citizen, my interests span tax, assurance, finance, research, and campus journalism.
-    </p>
+    <main>
+      <section class="hero" aria-label="Introduction and Index">
+        <div class="hero-left">
+          <h1>Alaina Crotty</h1>
+          <p class="subtitle">
+            Emory University ’29 <span class="star" aria-hidden="true">&#10022;</span> B.B.A. Accounting &amp; B.A. Economics
+          </p>
 
-    <ul class="index-list">
-      <li><a href="research.html">Research</a></li>
-      <li><a href="wheel.html">The Emory Wheel</a></li>
-      <li><a href="supplemental-instruction.html">Macroeconomics SI</a></li>
-      <li><a href="finance-projects.html">Finance &amp; Accounting</a></li>
-      <li><a href="off-the-clock.html">Off the Clock</a></li>
-      <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
-    </ul>
-  </main>
+          <ul class="index-list">
+            <li><a href="research.html">Research</a></li>
+            <li><a href="finance-projects.html">Finance &amp; Accounting</a></li>
+            <li><a href="wheel.html">The Emory Wheel</a></li>
+            <li><a href="supplemental-instruction.html">Macroeconomics SI</a></li>
+            <li><a href="off-the-clock.html">Off the Clock</a></li>
+            <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+          </ul>
+        </div>
 
-  <div>
-    <hr class="bottom-rule" />
+        <div class="hero-media">
+          <img src="images/IMG_6082.jpg" alt="Cars parked along a beach in Ireland under a clear blue sky" />
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <section id="about" class="about-section" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="about-label">About</h2>
+        <div class="about-grid">
+          <p>
+            Originally from Colorado, I’m a sophomore at Emory studying accounting and economics. What I’ve liked most about college so far is jumping between different ways of thinking—from accounting and macroeconomics to history, religion, and media classes—and figuring out why things are set up the way they are.
+          </p>
+          <p>
+            I like digging into things until they click, asking plenty of questions, and following through early on whatever I take on. Outside of classes and campus roles, I’m building a snack startup with two friends I’ve started small projects with since high school. When I’m not in front of a screen or a spreadsheet, I’m usually in the kitchen, on a golf course, or watching soccer.
+          </p>
+        </div>
+      </section>
+    </main>
+
     <footer class="site-footer">
-      <span>Alaina Crotty &middot; Emory University</span>
+      <span>Alaina Crotty</span>
       <a href="mailto:alaina.crotty@emory.edu">alaina.crotty@emory.edu</a>
     </footer>
   </div>
