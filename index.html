@@ -4,20 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alaina Crotty</title>
-  <meta name="description" content="Alaina Crotty — B.B.A. in Accounting and B.A. in Economics at Emory University." />
+  <meta name="description" content="Alaina Crotty — B.B.A. Accounting & B.A. Economics at Emory University." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F1EA;
-      --surface: #EFECE3;
-      --ink: #141413;
-      --ink-muted: #52514C;
-      --rule: #141413;
-      --rule-light: rgba(20, 20, 19, 0.22);
-      --accent: #9E2A2B;
-      --slate: #264159;
+      --bg: #F3F1EC;
+      --ink: #191918;
+      --ink-muted: #5A5852;
+      --rule: rgba(25, 25, 24, 0.22);
+      --accent: #8C2D2B;
     }
 
     * {
@@ -29,448 +26,184 @@
     html {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
       min-height: 100vh;
-      padding: clamp(16px, 3vw, 40px);
-      display: flex;
-      justify-content: center;
-    }
-
-    .poster-frame {
-      width: 100%;
-      max-width: 1120px;
-      border: 2px solid var(--rule);
-      background-color: var(--bg);
+      padding: clamp(28px, 5vw, 56px) clamp(24px, 6vw, 72px);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
     }
 
-    /* Top utility strip */
-    .top-bar {
+    /* Top Header Bar */
+    .site-header {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 20px;
-      border-bottom: 1.5px solid var(--rule);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: clamp(56px, 9vh, 96px);
     }
 
-    .top-bar nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    .top-bar a {
+    .monogram {
+      font-family: 'Archivo Narrow', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .top-bar a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Architectural Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      border-bottom: 2px solid var(--rule);
-    }
-
-    .hero-title-block {
-      padding: clamp(28px, 5vw, 56px) clamp(20px, 3.5vw, 40px);
-      border-right: 1.5px solid var(--rule);
+    .top-nav {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
+      gap: clamp(18px, 3vw, 32px);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
     }
 
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--slate);
-      margin-bottom: 18px;
+    .top-nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Main Editorial Column */
+    .content-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin-left: clamp(0px, 8vw, 120px);
     }
 
     h1 {
       font-family: 'Archivo Narrow', sans-serif;
       font-weight: 700;
-      font-size: clamp(3.4rem, 8vw, 6.4rem);
-      line-height: 0.9;
+      font-size: clamp(2.85rem, 6vw, 4.35rem);
+      line-height: 0.96;
       letter-spacing: -0.02em;
-      text-transform: uppercase;
       color: var(--ink);
-    }
-
-    .hero-diagonal-rule {
-      width: 56px;
-      height: 4px;
-      background-color: var(--accent);
-      margin-top: 24px;
-    }
-
-    .hero-bio-block {
-      padding: clamp(28px, 5vw, 56px) clamp(20px, 3.5vw, 40px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      background-color: var(--surface);
-    }
-
-    .bio-lead {
-      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-      line-height: 1.55;
-      color: var(--ink);
-      font-weight: 400;
-    }
-
-    .bio-sub {
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: var(--ink-muted);
-    }
-
-    .meta-specs {
-      border-top: 1px solid var(--rule-light);
-      padding-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .meta-specs span {
-      display: block;
-      color: var(--ink-muted);
-      font-size: 0.65rem;
-      margin-bottom: 2px;
-    }
-
-    /* Section divider label */
-    .grid-header {
-      padding: 10px 20px;
-      border-bottom: 1.5px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-    }
-
-    /* 6-Tile Architectural Grid */
-    .tile-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .tile {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(22px, 3vw, 34px);
-      min-height: 230px;
-      text-decoration: none;
-      color: var(--ink);
-      border-right: 1.5px solid var(--rule);
-      border-bottom: 1.5px solid var(--rule);
-      transition: background-color 0.18s ease, color 0.18s ease;
-      position: relative;
-    }
-
-    .tile:nth-child(3n) {
-      border-right: none;
-    }
-
-    .tile:nth-child(n+4) {
-      border-bottom: none;
-    }
-
-    .tile:hover {
-      background-color: var(--ink);
-      color: var(--bg);
-    }
-
-    .tile-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 28px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-    }
-
-    .tile-num {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .tile:hover .tile-num {
-      color: #E07A5F;
-    }
-
-    .tile-arrow {
-      font-size: 1rem;
-      transition: transform 0.18s ease;
-    }
-
-    .tile:hover .tile-arrow {
-      transform: translate(3px, -3px);
-    }
-
-    .tile-title {
-      font-family: 'Archivo Narrow', sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.55rem, 2.2vw, 1.95rem);
-      line-height: 1.05;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
       margin-bottom: 10px;
     }
 
-    .tile-desc {
-      font-size: 0.9rem;
-      line-height: 1.5;
+    .degree-line {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
       color: var(--ink-muted);
-      transition: color 0.18s ease;
+      margin-bottom: 24px;
     }
 
-    .tile:hover .tile-desc {
-      color: rgba(244, 241, 234, 0.78);
+    .bio {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 560px;
+      margin-bottom: clamp(36px, 5vh, 52px);
     }
 
-    /* Cinema-style Footer Credit Block */
-    .poster-footer {
-      border-top: 2px solid var(--rule);
-      padding: 16px 20px;
+    /* Clean Underlined Vertical Index */
+    .index-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: clamp(48px, 7vh, 72px);
+    }
+
+    .index-list a {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      display: inline-block;
+    }
+
+    .index-list a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* Single Subtle Rule & Footer */
+    .bottom-rule {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+
+    .site-footer {
+      width: 100%;
+      max-width: 680px;
+      margin-left: clamp(0px, 8vw, 120px);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--ink);
+    .site-footer a {
+      color: var(--ink-muted);
       text-decoration: none;
     }
 
-    .footer-links a:hover {
-      color: var(--accent);
-      text-decoration: underline;
+    .site-footer a:hover {
+      color: var(--ink);
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-title-block {
-        border-right: none;
-        border-bottom: 1.5px solid var(--rule);
-      }
-
-      .tile-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .tile:nth-child(3n) {
-        border-right: 1.5px solid var(--rule);
-      }
-
-      .tile:nth-child(2n) {
-        border-right: none;
-      }
-
-      .tile:nth-child(n+4) {
-        border-bottom: 1.5px solid var(--rule);
-      }
-
-      .tile:nth-child(n+5) {
-        border-bottom: none;
-      }
-    }
-
-    @media (max-width: 580px) {
-      .tile-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tile {
-        border-right: none !important;
-        border-bottom: 1.5px solid var(--rule) !important;
-        min-height: 185px;
-      }
-
-      .tile:last-child {
-        border-bottom: none !important;
+    @media (max-width: 720px) {
+      .content-wrap,
+      .site-footer {
+        margin-left: 0;
       }
     }
   </style>
 </head>
 <body>
-  <main class="poster-frame">
-    <!-- Top Utility Bar -->
-    <header class="top-bar">
-      <div>EMORY UNIVERSITY &middot; CLASS OF 2029</div>
-      <nav aria-label="Primary Contact Links">
-        <a href="mailto:alaina.crotty@emory.edu">Email</a>
-        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </header>
+  <header class="site-header">
+    <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="mailto:alaina.crotty@emory.edu">Contact</a>
+      <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
 
-    <!-- Architectural Split Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-title-block">
-        <div>
-          <p class="eyebrow">B.B.A. Accounting &middot; B.A. Economics</p>
-          <h1>Alaina<br />Crotty</h1>
-        </div>
-        <div class="hero-diagonal-rule" aria-hidden="true"></div>
-      </div>
+  <main class="content-wrap">
+    <h1>Alaina Crotty</h1>
+    <p class="degree-line">B.B.A. Accounting &amp; B.A. Economics</p>
+    <p class="bio">
+      Based in Atlanta and a proud U.S.-Irish dual citizen, my interests span tax, assurance, finance, research, and campus journalism.
+    </p>
 
-      <div class="hero-bio-block">
-        <div>
-          <p class="bio-lead">
-            Sophomore pursuing a B.B.A. in Accounting (Goizueta Business School track) and a B.A. in Economics at Emory University.
-          </p>
-          <p class="bio-sub" style="margin-top: 12px;">
-            Interested in how rules, incentives, and institutions shape behavior—across markets, organizations, and everyday life. Outside class, I work on qualitative research, copy-edit for <em>The Emory Wheel</em>, and lead macroeconomics Supplemental Instruction.
-          </p>
-        </div>
-
-        <div class="meta-specs">
-          <div>
-            <span>Location</span>
-            Atlanta, GA
-          </div>
-          <div>
-            <span>Standing</span>
-            Sophomore &middot; 4.0 GPA
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Index Bar -->
-    <div class="grid-header">
-      <span>Index &mdash; 01 / 06</span>
-      <span>Select a section</span>
-    </div>
-
-    <!-- 6-Tile Grid -->
-    <section class="tile-grid" aria-label="Site Sections">
-      <a class="tile" href="research.html">
-        <div class="tile-top">
-          <span class="tile-num">01</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">Research</h2>
-          <p class="tile-desc">Qualitative coding on undergraduate virtue ethics and agency, plus empirical economics work in Python.</p>
-        </div>
-      </a>
-
-      <a class="tile" href="wheel.html">
-        <div class="tile-top">
-          <span class="tile-num">02</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">The Emory Wheel</h2>
-          <p class="tile-desc">Copy-editing student journalism, AP style verification, and bi-weekly print production.</p>
-        </div>
-      </a>
-
-      <a class="tile" href="supplemental-instruction.html">
-        <div class="tile-top">
-          <span class="tile-num">03</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">Macroeconomics SI</h2>
-          <p class="tile-desc">Review slides, practice sets, and session materials for Principles of Macroeconomics.</p>
-        </div>
-      </a>
-
-      <a class="tile" href="finance-projects.html">
-        <div class="tile-top">
-          <span class="tile-num">04</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">Finance &amp; Accounting</h2>
-          <p class="tile-desc">Valuation exercises, financial modeling, and accounting case work.</p>
-        </div>
-      </a>
-
-      <a class="tile" href="off-the-clock.html">
-        <div class="tile-top">
-          <span class="tile-num">05</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">Off the Clock</h2>
-          <p class="tile-desc">Line cooking and baking, golf, Liverpool FC, film and television, and visual design.</p>
-        </div>
-      </a>
-
-      <a class="tile" href="resume.pdf" target="_blank" rel="noopener noreferrer">
-        <div class="tile-top">
-          <span class="tile-num">06</span>
-          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <div>
-          <h2 class="tile-title">Resume</h2>
-          <p class="tile-desc">Full education, campus roles, coursework, and skills (PDF).</p>
-        </div>
-      </a>
-    </section>
-
-    <!-- Poster Billing Footer -->
-    <footer class="poster-footer">
-      <div>ALAINA CROTTY &middot; ATLANTA, GEORGIA</div>
-      <div class="footer-links">
-        <a href="mailto:alaina.crotty@emory.edu">alaina.crotty@emory.edu</a>
-        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
+    <ul class="index-list">
+      <li><a href="research.html">Research</a></li>
+      <li><a href="wheel.html">The Emory Wheel</a></li>
+      <li><a href="supplemental-instruction.html">Macroeconomics SI</a></li>
+      <li><a href="finance-projects.html">Finance &amp; Accounting</a></li>
+      <li><a href="off-the-clock.html">Off the Clock</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+    </ul>
   </main>
+
+  <div>
+    <hr class="bottom-rule" />
+    <footer class="site-footer">
+      <span>Alaina Crotty &middot; Emory University</span>
+      <a href="mailto:alaina.crotty@emory.edu">alaina.crotty@emory.edu</a>
+    </footer>
+  </div>
 </body>
 </html>
