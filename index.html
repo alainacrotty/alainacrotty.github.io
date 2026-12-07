@@ -127,20 +127,23 @@
       width: var(--right-rail);
       font-family: var(--font-gotham);
       font-weight: 300;
-      font-size: 0.88rem;
-      line-height: 1.42;
-      letter-spacing: 0.035em;
+      font-size: 1.07rem;
+      line-height: 1.38;
+      letter-spacing: 0.045em;
       text-transform: uppercase;
       color: var(--ink);
       text-align: left;
-      padding-top: 6px;
+      padding-top: 4px;
       flex-shrink: 0;
     }
 
-    .degree-line-top {
+    .degree-line-top,
+    .degree-line-sub {
       display: flex;
+      justify-content: space-between;
       align-items: baseline;
-      gap: 0.35em;
+      width: 100%;
+      white-space: nowrap;
     }
 
     .degree-block .school-name {
@@ -158,7 +161,6 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       vertical-align: 0.15em;
-      margin: 0 2px;
     }
 
     /* Middle Section: EB Garamond Index Links + Cropped Portrait */
@@ -304,8 +306,17 @@
             <span class="school-name">EMORY UNIVERSITY</span>
             <span class="grad-year">’29</span>
           </div>
-          <div>BBA ACCOUNTING <span class="micro-word">AND</span> BA</div>
-          <div>ECONOMICS <span class="micro-word">INTENDED</span> MACC</div>
+          <div class="degree-line-sub">
+            <span>BBA</span>
+            <span>ACCOUNTING</span>
+            <span class="micro-word">AND</span>
+            <span>BA</span>
+          </div>
+          <div class="degree-line-sub">
+            <span>ECONOMICS</span>
+            <span class="micro-word">INTENDED</span>
+            <span>MACC</span>
+          </div>
         </div>
       </section>
 
