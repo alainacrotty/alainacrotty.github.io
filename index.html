@@ -15,7 +15,7 @@
       --underline: rgba(66, 96, 105, 0.45);
       --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
       --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
-      --right-rail: clamp(310px, 23vw, 385px);
+      --scale: 1.18;
     }
 
     * {
@@ -31,18 +31,23 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
       min-height: 100vh;
       background-color: var(--bg);
       color: var(--ink);
-      padding: clamp(36px, 4.2vw, 60px) clamp(40px, 5vw, 84px) clamp(52px, 6vw, 88px);
+      padding: clamp(32px, 4.5vw, 56px) clamp(32px, 6.5vw, 96px) clamp(48px, 6vw, 80px);
+      overflow-x: hidden;
     }
 
     .page-shell {
-      max-width: 1580px;
+      max-width: 1180px;
       margin: 0 auto;
+      transform: scale(var(--scale));
+      transform-origin: top center;
+      margin-bottom: calc((var(--scale) - 1) * 680px);
     }
 
     /* Top Bar — Gotham */
@@ -50,13 +55,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: clamp(40px, 5vh, 64px);
+      margin-bottom: clamp(32px, 4.5vh, 48px);
     }
 
     .monogram {
       font-family: var(--font-gotham);
       font-weight: 700;
-      font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
@@ -64,13 +69,11 @@
     }
 
     .top-nav {
-      width: var(--right-rail);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      gap: clamp(22px, 3vw, 38px);
       font-family: var(--font-gotham);
       font-weight: 700;
-      font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -85,24 +88,23 @@
       opacity: 0.65;
     }
 
-    /* Hero Title + Top-Right Degree Block — Gotham */
+    /* Hero Title + Degree Row — Gotham */
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 48px;
-      margin-bottom: clamp(56px, 7.5vh, 92px);
+      gap: 32px;
+      margin-bottom: clamp(44px, 7vh, 72px);
     }
 
     h1 {
       font-family: var(--font-gotham);
       font-weight: 300;
-      font-size: clamp(3.2rem, 5.4vw, 5.2rem);
-      line-height: 1.02;
-      letter-spacing: 0.055em;
+      font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
-      white-space: nowrap;
     }
 
     h1 .cap-initial {
@@ -111,49 +113,40 @@
     }
 
     .degree-block {
-      width: var(--right-rail);
       font-family: var(--font-gotham);
       font-weight: 300;
-      font-size: clamp(1.06rem, 1.32vw, 1.36rem);
-      line-height: 1.44;
-      letter-spacing: 0.035em;
+      font-size: clamp(0.78rem, 0.96vw, 0.92rem);
+      line-height: 1.38;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ink);
-      padding-top: 8px;
+      text-align: left;
+      padding-top: 6px;
       flex-shrink: 0;
     }
 
-    .degree-line {
+    .degree-line-top {
       display: flex;
       align-items: baseline;
-      gap: 0.34em;
-      white-space: nowrap;
+      gap: 0.35em;
     }
 
     .degree-block .school-name {
       font-weight: 600;
-      font-size: 0.93em;
-      letter-spacing: 0.04em;
     }
 
     .degree-block .grad-year {
       font-weight: 300;
-      font-size: 1.18em;
-      letter-spacing: 0.02em;
-    }
-
-    .degree-block .degree-sub {
-      font-weight: 300;
-      font-size: 0.95em;
+      font-size: 1.14em;
     }
 
     .degree-block .micro-word {
-      font-family: var(--font-gotham);
+      font-size: 0.52em;
       font-weight: 400;
-      font-size: 0.45em;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      vertical-align: 0.16em;
+      vertical-align: 0.14em;
+      margin: 0 2px;
     }
 
     /* Middle Section: EB Garamond Index Links + Cropped Portrait */
@@ -162,26 +155,26 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 48px;
-      margin-bottom: clamp(64px, 8.5vh, 108px);
+      margin-bottom: clamp(48px, 7.5vh, 80px);
     }
 
     .index-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-top: 8px;
+      gap: 15px;
+      padding-top: 10px;
     }
 
     .index-list a {
       font-family: var(--font-garamond);
       font-weight: 400;
-      font-size: clamp(1.32rem, 1.6vw, 1.64rem);
+      font-size: clamp(1rem, 1.15vw, 1.12rem);
       line-height: 1.35;
       color: var(--ink);
       text-decoration: none;
       border-bottom: 1px solid var(--underline);
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       transition: opacity 0.15s ease, border-color 0.15s ease;
     }
 
@@ -191,12 +184,12 @@
     }
 
     .hero-media {
-      width: var(--right-rail);
-      aspect-ratio: 4 / 4.85;
+      width: 245px;
+      height: 295px;
       overflow: hidden;
       background-color: #e8e0d5;
       flex-shrink: 0;
-      margin: 0;
+      margin-right: clamp(0px, 2vw, 24px);
     }
 
     .hero-media img {
@@ -204,9 +197,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 12% 65%;
-      transform: scale(1.24);
-      transform-origin: 12% 65%;
+      object-position: 18% 68%;
+      transform: scale(1.16);
+      transform-origin: 18% 68%;
       filter: saturate(0.78) contrast(0.98) brightness(0.97);
     }
 
@@ -218,47 +211,46 @@
     .about-label {
       font-family: var(--font-gotham);
       font-weight: 700;
-      font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      column-gap: clamp(56px, 8.5vw, 150px);
-      row-gap: 24px;
+      column-gap: clamp(36px, 6vw, 88px);
+      row-gap: 20px;
     }
 
     .about-grid p {
       font-family: var(--font-garamond);
       font-weight: 400;
-      font-size: clamp(1.28rem, 1.5vw, 1.52rem);
+      font-size: clamp(1rem, 1.12vw, 1.1rem);
       line-height: 1.62;
       color: var(--ink);
       text-align: justify;
       hyphens: auto;
     }
 
-    @media (max-width: 960px) {
-      .site-header,
+    @media (max-width: 820px) {
+      .page-shell {
+        transform: none;
+        margin-bottom: 0;
+      }
+
       .hero-top,
       .middle-band {
         flex-direction: column;
-        gap: 24px;
+        gap: 28px;
       }
 
-      h1 {
-        white-space: normal;
-      }
-
-      .top-nav,
-      .degree-block,
       .hero-media {
-        width: 100%;
-        max-width: 340px;
+        width: 240px;
+        height: 288px;
+        margin-right: 0;
       }
 
       .about-grid {
@@ -286,20 +278,12 @@
       <section class="hero-top">
         <h1><span class="cap-initial">A</span>LAINA <span class="cap-initial">C</span>ROTTY</h1>
         <div class="degree-block">
-          <div class="degree-line">
+          <div class="degree-line-top">
             <span class="school-name">EMORY UNIVERSITY</span>
             <span class="grad-year">’29</span>
           </div>
-          <div class="degree-line degree-sub">
-            <span>BBA ACCOUNTING</span>
-            <span class="micro-word">AND</span>
-            <span>BA</span>
-          </div>
-          <div class="degree-line degree-sub">
-            <span>ECONOMICS</span>
-            <span class="micro-word">INTENDED</span>
-            <span>MACC</span>
-          </div>
+          <div>BBA ACCOUNTING <span class="micro-word">AND</span> BA</div>
+          <div>ECONOMICS <span class="micro-word">INTENDED</span> MACC</div>
         </div>
       </section>
 
