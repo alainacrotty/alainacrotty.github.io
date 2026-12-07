@@ -114,32 +114,47 @@
     .degree-block {
       font-family: var(--font-gotham);
       font-weight: 300;
-      font-size: clamp(0.92rem, 1.15vw, 1.15rem);
-      line-height: 1.42;
+      font-size: clamp(0.92rem, 1.14vw, 1.14rem);
+      line-height: 1.46;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ink);
       text-align: left;
-      padding-top: 8px;
+      padding-top: 6px;
       justify-self: start;
     }
 
+    .degree-line-top {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35em;
+    }
+
     .degree-block .school-name {
-      font-weight: 500;
+      font-weight: 600;
+      font-size: 0.94em;
+      letter-spacing: 0.05em;
     }
 
     .degree-block .grad-year {
       font-weight: 300;
-      font-size: 1.14em;
+      font-size: 1.18em;
+      letter-spacing: 0.02em;
+    }
+
+    .degree-block .degree-sub {
+      font-weight: 300;
+      font-size: 0.94em;
     }
 
     .degree-block .micro-word {
-      font-size: 0.56em;
+      font-family: var(--font-gotham);
       font-weight: 400;
-      letter-spacing: 0.06em;
+      font-size: 0.46em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      vertical-align: baseline;
-      margin: 0 3px;
+      vertical-align: 0.18em;
+      margin: 0 0.15em;
     }
 
     /* Middle Section: EB Garamond Index Links + Cropped Portrait */
@@ -252,9 +267,16 @@
       <section class="hero-top editorial-row">
         <h1><span class="cap-initial">A</span>LAINA <span class="cap-initial">C</span>ROTTY</h1>
         <div class="degree-block">
-          <div><span class="school-name">EMORY UNIVERSITY</span> <span class="grad-year">’29</span></div>
-          <div>BBA ACCOUNTING <span class="micro-word">AND</span> BA</div>
-          <div>ECONOMICS <span class="micro-word">INTENDED</span> MACC</div>
+          <div class="degree-line-top">
+            <span class="school-name">EMORY UNIVERSITY</span>
+            <span class="grad-year">’29</span>
+          </div>
+          <div class="degree-sub">
+            BBA ACCOUNTING <span class="micro-word">AND</span> BA
+          </div>
+          <div class="degree-sub">
+            ECONOMICS <span class="micro-word">INTENDED</span> MACC
+          </div>
         </div>
       </section>
 
@@ -284,3 +306,7 @@
           </p>
         </div>
       </section>
+    </main>
+  </div>
+</body>
+</html>
