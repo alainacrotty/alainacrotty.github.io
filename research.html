@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research — Alaina Crotty</title>
-  <meta name="description" content="Economic and qualitative research by Alaina Crotty — Emory University '29" />
+  <meta name="description" content="Economic and qualitative research by Alaina Crotty" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -100,7 +100,7 @@
       opacity: 0.65;
     }
 
-    /* Page Title + Right Column Context */
+    /* Page Title */
     .page-hero {
       display: flex;
       justify-content: space-between;
@@ -144,14 +144,13 @@
       line-height: 1;
     }
 
-    .hero-note {
-      width: var(--right-rail);
-      padding-top: 26px;
-      flex-shrink: 0;
-      font-family: var(--font-garamond);
-      font-size: 1.02rem;
-      line-height: 1.52;
-      color: var(--ink-soft);
+    /* Star Divider */
+    .star-sep {
+      display: inline-block;
+      margin: 0 0.42em;
+      font-style: normal;
+      font-size: 0.85em;
+      vertical-align: 0.03em;
     }
 
     /* Research Entries */
@@ -270,38 +269,6 @@
       width: fit-content;
     }
 
-    @media (max-width: 900px) {
-      body {
-        padding: 32px 28px 56px;
-      }
-
-      .page-shell {
-        zoom: 1;
-      }
-
-      .site-header,
-      .page-hero {
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .top-nav,
-      .hero-note {
-        width: 100%;
-        max-width: 320px;
-        padding-top: 0;
-      }
-
-      .entry {
-        grid-template-columns: 1fr;
-        row-gap: 14px;
-      }
-
-      .entry-body p {
-        text-align: left;
-      }
-    }
-
     .data-toggle {
       background: none;
       border: none;
@@ -361,6 +328,36 @@
       opacity: 0.72;
       border-bottom-color: var(--ink);
     }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 28px 56px;
+      }
+
+      .page-shell {
+        zoom: 1;
+      }
+
+      .site-header,
+      .page-hero {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .top-nav {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+      }
+
+      .entry-body p {
+        text-align: left;
+      }
+    }
   </style>
 </head>
 <body>
@@ -387,16 +384,16 @@
         <article class="entry">
           <div class="entry-meta">
             <span class="entry-kicker">Quantitative Empirical Analysis</span>
-            <span class="entry-date">Fall 2026 &middot; ECON 220</span>
-            <span class="entry-tags">Python (pandas, scipy, seaborn) &middot; World Bank GFDD &amp; WA</span>
+            <span class="entry-date">Fall 2026<span class="star-sep">&#10022;</span>ECON 220</span>
+            <span class="entry-tags">Python (pandas, scipy, seaborn)<span class="star-sep">&#10022;</span>World Bank GFDD &amp; WA</span>
           </div>
           <div class="entry-body">
             <h2>Cross-Country Financial Development and External Liability Exposure (2000–2019)</h2>
             <p>
-              An empirical cross-country study examining whether economies with higher external liability exposure exhibit structurally different banking and market development over the 2000–2019 period. Merging World Bank Global Financial Development Database (GFDD) indicators with Wealth Accounting (WA) balance-sheet series, I constructed peer-group classifications and evaluated differences in depth, efficiency, and stability (6 Indicators) across income tiers.
+              An empirical cross-country study examining whether economies with higher external liability exposure exhibit structurally different banking and market development over the 2000–2019 period. Merging World Bank Global Financial Development Database (GFDD) indicators with Wealth Accounting (WA) balance-sheet series, I constructed peer-group classifications and evaluated differences in depth, efficiency, and stability (6 indicators) across income tiers.
             </p>
             <p>
-              Using Welch’s two-sample <em>t</em>-tests alongside distributional and regression visualizations, the analysis identifies statistically significant divergence in bank efficiency, banking depth, and capital-market depth between foreign liability groups with evaluation of endogeneity, per-capita scaling, and structural limits to causal inference.
+              Using Welch’s two-sample <em>t</em>-tests alongside distributional and regression visualizations, the analysis identifies statistically significant divergence in bank efficiency, banking depth, and capital-market depth between foreign liability groups, with evaluation of endogeneity, per-capita scaling, and structural limits to causal inference.
             </p>
             <div class="artifact-links">
               <a href="docs/financial-liabilities-xc-paper.pdf" target="_blank" rel="noopener noreferrer">Read Full Paper (PDF)</a>
@@ -407,7 +404,7 @@
             </div>
 
             <div class="data-drawer" id="econ220-data-drawer" hidden>
-              <span class="data-drawer-label">Replication Datasets</span>
+              <span class="data-drawer-label">Datasets</span>
               <ul class="csv-list">
                 <li><a href="data/GFDDDATA.csv" download>GFDDDATA.csv</a> <span>— World Bank Global Financial Development Database</span></li>
                 <li><a href="https://drive.google.com/file/d/1VCQtB0Uq99oulJgZ3vEkCh2k4abdampF/view?usp=sharing" target="_blank" rel="noopener noreferrer">WB_CWON.csv</a> <span>— World Bank Changing Wealth of Nations (Google Drive)</span></li>
@@ -417,23 +414,24 @@
           </div>
         </article>
 
-        <!-- Entry 2: ECON 112 2008 Financial Crisis Literature Review -->
+        <!-- Entry 2: ECON 112 2008 Financial Crisis Paper & Presentation -->
         <article class="entry">
           <div class="entry-meta">
-            <span class="entry-kicker">Macro-Financial Literature Review</span>
-            <span class="entry-date">Spring 2026 &middot; ECON 112</span>
-            <span class="entry-tags">Systemic Risk &middot; Regulatory Arbitrage &middot; Securitization</span>
+            <span class="entry-kicker">Macro-Financial Research &amp; Presentation</span>
+            <span class="entry-date">Spring 2026<span class="star-sep">&#10022;</span>ECON 112</span>
+            <span class="entry-tags">Securitization<span class="star-sep">&#10022;</span>Regulatory Incentives<span class="star-sep">&#10022;</span>Monetary Policy</span>
           </div>
           <div class="entry-body">
-            <h2>Unrecorded Liabilities, Regulatory Blind Spots, and Systemic Fragility in the 2008 Financial Crisis</h2>
+            <h2>The 2008 Financial Crisis: The Causes and Structural Conditions of the Great Recession</h2>
             <p>
-              A macro-financial literature review synthesizing institutional, behavioral, and regulatory explanations of the 2007–2009 housing and banking collapse. Moving beyond single-cause narratives, the review contrasts Robert Shiller’s structural and psychological account of asset bubbles with Jeffrey Friedman and Wladimir Kraus’s analysis of capital-adequacy rules, the recourse rule, and legally protected credit-rating oligopolies.
+              A macro-financial paper and accompanying presentation examining the contributing factors, market mechanics, and policy aftermath of the 2007–2009 housing and banking collapse. Tracing how low post-2001 interest rates, subprime “liar’s loans,” and AAA-rated mortgage-backed securities (MBS), collateralized debt obligations (CDOs), and credit default swaps concentrated systemic risk, the analysis contrasts Robert Shiller’s behavioral theory of narrative contagions and “irrational exuberance” with Jeffrey Friedman and Wladimir Kraus’s institutional critique of Basel I recourse rules and credit-rating agency oligopolies.
             </p>
             <p>
-              By tracing how off-balance-sheet vehicles, mortgage-backed securities (MBS), collateralized debt obligations (CDOs), and credit default swaps concentrated hidden tail risk across major intermediaries, the paper highlights how regulatory incentives amplified leverage and draws structural parallels to modern opacity in private credit markets.
+              The accompanying presentation extends the analysis through the Federal Reserve’s zero-lower-bound rate cuts, quantitative easing (QE1), emergency liquidity facilities (TALF, PDCF, CPFF), TARP, and the Dodd-Frank Act, concluding with structural parallels to contemporary opacity in private credit markets and index concentration around AI.
             </p>
             <div class="artifact-links">
-              <a href="docs/2008-crisis-literature-review.pdf" target="_blank" rel="noopener noreferrer">Read Literature Review (PDF)</a>
+              <a href="docs/2008-financial-crisis-paper.pdf" target="_blank" rel="noopener noreferrer">Read Paper (PDF)</a>
+              <a href="docs/2008-financial-crisis-slides.pdf" target="_blank" rel="noopener noreferrer">Presentation Slides (PDF)</a>
             </div>
           </div>
         </article>
@@ -443,13 +441,13 @@
           <div class="entry-meta">
             <span class="entry-kicker">Faculty-Guided Research</span>
             <span class="entry-date">Aug. 2026 – Present</span>
-            <span class="entry-tags">Qualitative Coding &middot; Moral Agency</span>
+            <span class="entry-tags">Qualitative Coding<span class="star-sep">&#10022;</span>Moral Agency</span>
             <span class="status-pill">In Progress</span>
           </div>
           <div class="entry-body">
-            <h2>Virtue Ethics and Agential Development Among Undergraduates</h2>
+            <h2>Nicomachean Ethics and Agential Development Among Undergraduates</h2>
             <p>
-              Working as an Undergraduate Researcher on a four-person team led by Dr. Jasminka Ninkovic at Emory University’s Oxford College, coding and analyzing unstructured student interview transcripts to examine how undergraduates form ethical habits, navigate institutional incentives, and exercise personal agency across college.
+              Working as an Undergraduate Researcher on a four-person team led by Dr. Jasminka Ninkovic at Emory University’s Oxford College, coding and analyzing student interview transcripts to examine how undergraduates form ethical habits and exercise personal agency in a new college environment.
             </p>
           </div>
         </article>
