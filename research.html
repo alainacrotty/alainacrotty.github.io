@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research — Alaina Crotty</title>
+  <meta name="description" content="Economic and qualitative research by Alaina Crotty — Emory University '29" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe8;
+      --ink: #426069;
+      --ink-soft: rgba(66, 96, 105, 0.78);
+      --rule: rgba(66, 96, 105, 0.22);
+      --underline: rgba(66, 96, 105, 0.45);
+      --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
+      --right-rail: 248px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-garamond);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: 44px 72px 84px;
+    }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      zoom: 1.35;
+    }
+
+    @media (max-width: 1650px) {
+      .page-shell {
+        zoom: 1.24;
+      }
+    }
+
+    @media (max-width: 1380px) {
+      .page-shell {
+        zoom: 1.12;
+      }
+    }
+
+    /* Top Bar — Gotham */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .monogram {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      width: var(--right-rail);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      opacity: 0.65;
+    }
+
+    /* Page Title + Right Column Context */
+    .page-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 48px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 14px;
+      opacity: 0.8;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    h1 {
+      font-family: var(--font-gotham);
+      font-weight: 300;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .cap-initial {
+      font-size: 1.16em;
+      line-height: 1;
+    }
+
+    .hero-note {
+      width: var(--right-rail);
+      padding-top: 26px;
+      flex-shrink: 0;
+      font-family: var(--font-garamond);
+      font-size: 1.02rem;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    /* Research Entries */
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      column-gap: 64px;
+      row-gap: 16px;
+      padding-bottom: 46px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .entry-kicker {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .entry-tags {
+      margin-top: 6px;
+      font-family: var(--font-garamond);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .entry-body h2 {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.56rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .entry-body p {
+      font-family: var(--font-garamond);
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.64;
+      color: var(--ink);
+      margin-bottom: 14px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .entry-body p:last-of-type {
+      margin-bottom: 18px;
+    }
+
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 2px;
+    }
+
+    .artifact-links a {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--underline);
+      padding-bottom: 2px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .artifact-links a:hover {
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border: 1px solid var(--underline);
+      color: var(--ink);
+      margin-top: 4px;
+      width: fit-content;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 28px 56px;
+      }
+
+      .page-shell {
+        zoom: 1;
+      }
+
+      .site-header,
+      .page-hero {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .top-nav,
+      .hero-note {
+        width: 100%;
+        max-width: 320px;
+        padding-top: 0;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+      }
+
+      .entry-body p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html#about">ABOUT</a>
+        <a href="mailto:alaina.crotty@emory.edu">CONTACT</a>
+        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div>
+          <a class="back-link" href="index.html">&larr; Index</a>
+          <h1><span class="cap-initial">R</span>ESEARCH</h1>
+        </div>
+        <p class="hero-note">
+          Empirical macroeconomics, financial institutions, and qualitative inquiry across Emory University’s Oxford College.
+        </p>
+      </section>
+
+      <section class="entries-stack" aria-label="Research Projects">
+        <!-- Entry 1: ECON 220 Quantitative Paper -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Quantitative Empirical Paper</span>
+            <span class="entry-date">Fall 2026 &middot; ECON 220</span>
+            <span class="entry-tags">Python (pandas, scipy, seaborn) &middot; World Bank GFDD &amp; EWN</span>
+          </div>
+          <div class="entry-body">
+            <h2>Cross-Country Financial Development and External Liability Exposure (2000–2019)</h2>
+            <p>
+              An empirical cross-country study examining whether economies with higher external liability exposure exhibit structurally different banking and capital-market development over the 2000–2019 period. Merging World Bank Global Financial Development Database (GFDD) indicators with External Wealth of Nations (EWN) balance-sheet series, I constructed peer-group classifications and evaluated differences in banking depth, bank efficiency, market depth, and financial stability across income tiers.
+            </p>
+            <p>
+              Using Welch’s two-sample <em>t</em>-tests alongside distributional and regression visualizations, the analysis identifies statistically significant divergence in bank efficiency, banking depth, and capital-market depth between external-liability groups while explicitly evaluating endogeneity, per-capita scaling, and structural limits to causal inference.
+            </p>
+            <div class="artifact-links">
+              <a href="docs/financial-development-ewn-paper.pdf" target="_blank" rel="noopener noreferrer">Read Full Paper (PDF)</a>
+              <a href="https://github.com/alainacrotty" target="_blank" rel="noopener noreferrer">Python Analysis Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 2: ECON 112 2008 Financial Crisis Literature Review -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Macro-Financial Literature Review</span>
+            <span class="entry-date">Spring 2026 &middot; ECON 112</span>
+            <span class="entry-tags">Systemic Risk &middot; Regulatory Arbitrage &middot; Securitization</span>
+          </div>
+          <div class="entry-body">
+            <h2>Unrecorded Liabilities, Regulatory Blind Spots, and Systemic Fragility in the 2008 Financial Crisis</h2>
+            <p>
+              A macro-financial literature review synthesizing institutional, behavioral, and regulatory explanations of the 2007–2009 housing and banking collapse. Moving beyond single-cause narratives, the review contrasts Robert Shiller’s structural and psychological account of asset bubbles with Jeffrey Friedman and Wladimir Kraus’s analysis of capital-adequacy rules, the recourse rule, and legally protected credit-rating oligopolies.
+            </p>
+            <p>
+              By tracing how off-balance-sheet vehicles, mortgage-backed securities (MBS), collateralized debt obligations (CDOs), and credit default swaps concentrated hidden tail risk across major intermediaries, the paper highlights how regulatory incentives amplified leverage and draws structural parallels to modern opacity in private credit markets.
+            </p>
+            <div class="artifact-links">
+              <a href="docs/2008-crisis-literature-review.pdf" target="_blank" rel="noopener noreferrer">Read Literature Review (PDF)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 3: In-Progress Faculty Research -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Faculty-Guided Research</span>
+            <span class="entry-date">Aug. 2026 – Present</span>
+            <span class="entry-tags">Qualitative Coding &middot; Moral Agency</span>
+            <span class="status-pill">In Progress</span>
+          </div>
+          <div class="entry-body">
+            <h2>Virtue Ethics and Agential Development Among Undergraduates</h2>
+            <p>
+              Working as an Undergraduate Researcher on a four-person team led by Dr. Jasminka Ninkovic at Emory University’s Oxford College, coding and analyzing unstructured student interview transcripts to examine how undergraduates form ethical habits, navigate institutional incentives, and exercise personal agency across college.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
