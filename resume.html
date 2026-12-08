@@ -4,17 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resume — Alaina Crotty</title>
-  <meta name="description" content="Resume — Alaina Crotty" />
+  <meta name="description" content="Resume — Alaina Crotty, Emory University '29" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F3F1EC;
-      --ink: #191918;
-      --ink-muted: #5C5A54;
-      --rule: rgba(25, 25, 24, 0.18);
-      --accent: #8C2D2B;
+      --bg: #f5efe8;
+      --ink: #426069;
+      --ink-soft: rgba(66, 96, 105, 0.78);
+      --rule: rgba(66, 96, 105, 0.22);
+      --underline: rgba(66, 96, 105, 0.45);
+      --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
+      --right-rail: 248px;
     }
 
     * {
@@ -26,8 +29,9 @@
     html {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-garamond);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
     }
 
@@ -35,85 +39,149 @@
       min-height: 100vh;
       background-color: var(--bg);
       color: var(--ink);
-      padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 64px);
+      padding: 44px 72px 84px;
     }
 
     .page-shell {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
+      zoom: 1.35;
     }
 
-    /* Top Bar */
+    @media (max-width: 1650px) {
+      .page-shell {
+        zoom: 1.24;
+      }
+    }
+
+    @media (max-width: 1380px) {
+      .page-shell {
+        zoom: 1.12;
+      }
+    }
+
+    /* Top Bar — Gotham */
     .site-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: clamp(36px, 5vh, 64px);
+      margin-bottom: 42px;
     }
 
     .monogram {
+      font-family: var(--font-gotham);
       font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.03em;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
     }
 
     .top-nav {
+      width: var(--right-rail);
       display: flex;
-      gap: clamp(18px, 2.5vw, 32px);
-      font-size: 0.85rem;
-      letter-spacing: 0.02em;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .top-nav a {
-      color: var(--ink-muted);
+      color: var(--ink);
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
     .top-nav a:hover {
-      color: var(--ink);
+      opacity: 0.65;
     }
 
     /* Page Header */
     .resume-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding-bottom: 24px;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 32px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 32px;
+      margin-bottom: 36px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 14px;
+      opacity: 0.8;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
     }
 
     h1 {
-      font-weight: 700;
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      line-height: 1.0;
-      letter-spacing: -0.035em;
+      font-family: var(--font-gotham);
+      font-weight: 300;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .cap-initial {
+      font-size: 1.16em;
+      line-height: 1;
+    }
+
+    .resume-right-meta {
+      width: var(--right-rail);
+      padding-top: 26px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .resume-note {
+      font-family: var(--font-garamond);
+      font-size: 1.02rem;
+      line-height: 1.52;
+      color: var(--ink-soft);
     }
 
     .resume-actions {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 20px;
       align-items: center;
     }
 
     .resume-link {
-      font-size: 0.92rem;
+      font-family: var(--font-garamond);
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.35;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid rgba(25, 25, 24, 0.45);
+      border-bottom: 1px solid var(--underline);
       padding-bottom: 2px;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
     }
 
     .resume-link:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
     }
 
     /* Embedded PDF Frame */
@@ -122,7 +190,7 @@
       height: 82vh;
       min-height: 680px;
       border: 1px solid var(--rule);
-      background: #E9E6DF;
+      background: #ece5dc;
       margin-bottom: 48px;
     }
 
@@ -142,17 +210,50 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
+      font-family: var(--font-garamond);
+      font-size: 1rem;
+      color: var(--ink-soft);
     }
 
     .site-footer a {
-      color: var(--ink-muted);
+      color: var(--ink);
       text-decoration: none;
+      border-bottom: 1px solid var(--underline);
+      padding-bottom: 1px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
     }
 
     .site-footer a:hover {
-      color: var(--ink);
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 28px 56px;
+      }
+
+      .page-shell {
+        zoom: 1;
+      }
+
+      .site-header,
+      .resume-header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .top-nav,
+      .resume-right-meta {
+        width: 100%;
+        max-width: 320px;
+        padding-top: 0;
+      }
+
+      .pdf-frame-wrap {
+        height: 68vh;
+        min-height: 520px;
+      }
     }
   </style>
 </head>
@@ -161,25 +262,32 @@
     <header class="site-header">
       <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
       <nav class="top-nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="mailto:alaina.crotty@emory.edu">Contact</a>
-        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="mailto:alaina.crotty@emory.edu">CONTACT</a>
+        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
       </nav>
     </header>
 
     <main>
-      <div class="resume-header">
-        <h1>Resume</h1>
-        <div class="resume-actions">
-          <a class="resume-link" href="alainacrotty.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
-          <a class="resume-link" href="alainacrotty.pdf" download>Download PDF</a>
+      <section class="resume-header">
+        <div>
+          <a class="back-link" href="index.html">&larr; Index</a>
+          <h1><span class="cap-initial">R</span>ESUME</h1>
         </div>
-      </div>
+        <div class="resume-right-meta">
+          <p class="resume-note">
+            Curriculum vitae covering accounting, economics, research, campus leadership, and editorial work.
+          </p>
+          <div class="resume-actions">
+            <a class="resume-link" href="alainacrotty.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+            <a class="resume-link" href="alainacrotty.pdf" download>Download PDF</a>
+          </div>
+        </div>
+      </section>
 
       <div class="pdf-frame-wrap">
         <iframe src="alainacrotty.pdf" title="Alaina Crotty Resume">
-          <p>Your browser can’t display the embedded PDF here. <a href="alainacrotty.pdf" target="_blank" rel="noopener noreferrer">Open the resume PDF</a> instead.</p>
+          <p>Your browser can’t display the embedded PDF here. <a class="resume-link" href="alainacrotty.pdf" target="_blank" rel="noopener noreferrer">Open the resume PDF</a> instead.</p>
         </iframe>
       </div>
     </main>
