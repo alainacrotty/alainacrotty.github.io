@@ -230,7 +230,29 @@
     .entry-body p:last-child {
       margin-bottom: 0;
     }
+    
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 18px;
+    }
 
+    .artifact-links a {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--underline);
+      padding-bottom: 2px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .artifact-links a:hover {
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
+    }
     .status-pill {
       display: inline-block;
       font-family: var(--font-gotham);
@@ -300,7 +322,7 @@
         <article class="entry">
           <div class="entry-meta">
             <span class="entry-kicker">Certificate</span>
-            <span class="entry-date">Dec. 2026</span>
+            <span class="entry-date">Summer-Fall 2026</span>
             <span class="entry-tags">Valuation Modeling<span class="star-sep">&#10022;</span>Financial Analysis</span>
           </div>
           <div class="entry-body">
@@ -308,6 +330,9 @@
             <p>
               Completed the Wall Street Oasis Valuation Modeling course, building practical familiarity with core valuation frameworks, financial statement linkages, and how modeling assumptions shape enterprise value. Taking it before and then alongside my first accounting course gave me a head start on several class topics and helped me connect the three financial statements directly to a company’s valuation.
             </p>
+            <div class="artifact-links">
+              <a href="docs/wso-valuation-certificate.pdf" target="_blank" rel="noopener noreferrer">View Certificate (PDF)</a>
+            </div>
           </div>
         </article>
 
@@ -323,6 +348,9 @@
             <p>
               Through the KPMG Tax Job Simulation on Forage, I practiced structured tax research using the IRAC (Issue, Research, Analysis, Conclusion) framework to draft client-facing tax recommendations and cleaned/modeled data in Excel. Evaluating tax considerations across states and reconciling legal and IRS guidance gave me a realistic look at tax advisory work—and I especially enjoyed tracking down rules across legal and IRS sources and piecing everything together to solve the problem.
             </p>
+            <div class="artifact-links">
+              <a href="docs/kpmg-simulation-certificate.pdf" target="_blank" rel="noopener noreferrer">View Certificate (PDF)</a>
+            </div>
           </div>
         </article>
 
