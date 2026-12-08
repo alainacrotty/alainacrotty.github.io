@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance and Accounting — Alaina Crotty</title>
+  <meta name="description" content="Valuation, tax, and accounting coursework, simulations, and certificates — Alaina Crotty" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe8;
+      --ink: #426069;
+      --ink-soft: rgba(66, 96, 105, 0.78);
+      --rule: rgba(66, 96, 105, 0.22);
+      --underline: rgba(66, 96, 105, 0.45);
+      --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
+      --right-rail: 248px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-garamond);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: 44px 72px 84px;
+    }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      zoom: 1.35;
+    }
+
+    @media (max-width: 1650px) {
+      .page-shell {
+        zoom: 1.24;
+      }
+    }
+
+    @media (max-width: 1380px) {
+      .page-shell {
+        zoom: 1.12;
+      }
+    }
+
+    /* Top Bar — Gotham */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .monogram {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      width: var(--right-rail);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      opacity: 0.65;
+    }
+
+    /* Page Title */
+    .page-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 48px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 14px;
+      opacity: 0.8;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    h1 {
+      font-family: var(--font-gotham);
+      font-weight: 300;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .cap-initial {
+      font-size: 1.16em;
+      line-height: 1;
+    }
+
+    .star-sep {
+      display: inline-block;
+      margin: 0 0.42em;
+      font-style: normal;
+      font-size: 0.85em;
+      vertical-align: 0.03em;
+    }
+
+    /* Entries */
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      column-gap: 64px;
+      row-gap: 16px;
+      padding-bottom: 46px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .entry-kicker {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .entry-tags {
+      margin-top: 6px;
+      font-family: var(--font-garamond);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .entry-body h2 {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.56rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .entry-body p {
+      font-family: var(--font-garamond);
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.64;
+      color: var(--ink);
+      margin-bottom: 14px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .entry-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border: 1px solid var(--underline);
+      color: var(--ink);
+      margin-top: 4px;
+      width: fit-content;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 28px 56px;
+      }
+
+      .page-shell {
+        zoom: 1;
+      }
+
+      .site-header,
+      .page-hero {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .top-nav {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+      }
+
+      .entry-body p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html#about">ABOUT</a>
+        <a href="mailto:alaina.crotty@emory.edu">CONTACT</a>
+        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div>
+          <a class="back-link" href="index.html">&larr; Index</a>
+          <h1><span class="cap-initial">F</span>INANCE AND <span class="cap-initial">A</span>CCOUNTING</h1>
+        </div>
+      </section>
+
+      <section class="entries-stack" aria-label="Finance and Accounting Experience">
+        <!-- WSO Valuation Modeling Certificate -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Certificate</span>
+            <span class="entry-date">Dec. 2026</span>
+            <span class="entry-tags">Valuation Modeling<span class="star-sep">&#10022;</span>Financial Analysis</span>
+          </div>
+          <div class="entry-body">
+            <h2>Wall Street Oasis — Valuation Modeling Course</h2>
+            <p>
+              Completed the Wall Street Oasis Valuation Modeling course, building practical familiarity with core valuation frameworks, financial statement linkages, and how modeling assumptions shape enterprise value. Taking it before and then alongside my first accounting course gave me a head start on several class topics and helped me connect the three financial statements directly to a company’s valuation.
+            </p>
+          </div>
+        </article>
+
+        <!-- Forage KPMG Tax Job Simulation -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Job Simulation</span>
+            <span class="entry-date">June 2026</span>
+            <span class="entry-tags">Tax Compliance &amp; Advisory<span class="star-sep">&#10022;</span>Client Analysis</span>
+          </div>
+          <div class="entry-body">
+            <h2>KPMG — Tax Job Simulation (Forage)</h2>
+            <p>
+              Through the KPMG Tax Job Simulation on Forage, I practiced structured tax research using the IRAC (Issue, Research, Analysis, Conclusion) framework to draft client-facing tax recommendations and cleaned/modeled data in Excel. Evaluating tax considerations across states and reconciling legal and IRS guidance gave me a realistic look at tax advisory work—and I especially enjoyed tracking down rules across legal and IRS sources and piecing everything together to solve the problem.
+            </p>
+          </div>
+        </article>
+
+        <!-- Upcoming WSO M&A Certificate -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Certificate</span>
+            <span class="entry-date">In Progress</span>
+            <span class="entry-tags">Mergers &amp; Acquisitions<span class="star-sep">&#10022;</span>Transaction Modeling</span>
+            <span class="status-pill">In Progress</span>
+          </div>
+          <div class="entry-body">
+            <h2>Wall Street Oasis — Mergers &amp; Acquisitions (M&amp;A)</h2>
+            <p>
+              Building on core valuation fundamentals to explore deal structures, accretion/dilution mechanics, and M&amp;A analysis.
+            </p>
+          </div>
+        </article>
+
+        <!-- Beta Alpha Psi -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Accounting Community</span>
+            <span class="entry-date">Fall 2026 – Present</span>
+            <span class="entry-tags">Accounting<span class="star-sep">&#10022;</span>General Body</span>
+          </div>
+          <div class="entry-body">
+            <h2>Beta Alpha Psi</h2>
+            <p>
+              Participating in general body meetings as a incoming business school (accounting) student to connect with peers and learn more about accounting pathways and professional norms ahead of formal club membership.
+            </p>
+          </div>
+        </article>
+
+    <!-- Goizueta on Wall Street -->
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-kicker">Banking Technicals</span>
+            <span class="entry-date">Fall 2026</span>
+            <span class="entry-tags">Banking Technicals<span class="star-sep">&#10022;</span>Weekly Sessions</span>
+          </div>
+          <div class="entry-body">
+            <h2>Goizueta on Wall Street</h2>
+            <p>
+              Completed a technical program designed for sophomores recruiting for banking to gain a stronger grounding in core finance concepts, valuation mechanics, and how technical fundamentals show up in both interviews and deal discussions.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
