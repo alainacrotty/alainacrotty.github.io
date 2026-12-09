@@ -165,7 +165,7 @@
     /* Outbound Shelf Links (Letterboxd, Spotify, Goodreads) */
     .shelf-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
       margin-bottom: 36px;
     }
@@ -526,11 +526,6 @@
           <span class="shelf-title">Last Played Track</span>
           <span class="shelf-sub">Spotify queue pending setup</span>
         </a>
-        <a class="shelf-card" id="shelf-reading" href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer">
-          <span class="shelf-label">Currently Reading · Goodreads</span>
-          <span class="shelf-title">Current Read</span>
-          <span class="shelf-sub">Reading shelf &amp; notes</span>
-        </a>
       </section>
 
       <!-- Section Filter -->
@@ -638,8 +633,7 @@
 
       const slots = [
         { id: "shelf-film", data: shelves.film, fallbackSub: "Annual diary & screenings" },
-        { id: "shelf-music", data: shelves.music, fallbackSub: "Soul, R&B & chamber rotation" },
-        { id: "shelf-reading", data: shelves.reading, fallbackSub: "Reading shelf & notes" }
+        { id: "shelf-music", data: shelves.music, fallbackSub: "Soul, R&B & chamber rotation" }
       ];
 
       slots.forEach(({ id, data, fallbackSub }) => {
