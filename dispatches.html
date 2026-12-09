@@ -129,6 +129,22 @@
       line-height: 1;
     }
 
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .hero-caption {
+      width: var(--right-rail);
+      font-family: var(--font-garamond);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
     /* Full-Bleed Color Bands */
     .band {
       width: 100%;
@@ -422,6 +438,17 @@
         max-width: 300px;
       }
 
+      .hero-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero-caption {
+        width: 100%;
+        max-width: 340px;
+      }
+
       .band-grid {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -456,7 +483,10 @@
       </header>
 
       <a class="back-link" href="index.html">&larr; INDEX</a>
-      <h1><span class="cap-initial">D</span>ISPATCHES</h1>
+      <div class="hero-row">
+        <h1><span class="cap-initial">D</span>ISPATCHES</h1>
+        <p class="hero-caption">Memos &amp; billets&#8209;doux &mdash; film, music, reading, languages, favorites, golf, and the kitchen.</p>
+      </div>
     </div>
   </div>
 
