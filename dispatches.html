@@ -193,6 +193,9 @@
 
     /* Ticket Cards — Shared 330px Height, Balanced Proportions */
     .ticket-card {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 54px;
       height: 330px;
@@ -201,6 +204,7 @@
       text-decoration: none;
       border: none;
       padding: 0;
+      margin: 0;
       text-align: left;
       cursor: pointer;
       overflow: hidden;
@@ -265,7 +269,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: left center;
+      object-position: center center;
       display: block;
     }
 
@@ -275,39 +279,40 @@
 
     /* Vertical Spine on Right Edge of Each Ticket */
     .ticket-spine {
+      position: relative;
+      display: block;
+      width: 54px;
+      height: 330px;
       background-color: var(--bg);
       border-left: 1px solid rgba(66, 96, 105, 0.18);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-      padding: 18px 6px 14px;
       color: var(--ink);
     }
 
     .spine-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
       font-family: var(--font-gotham);
       font-weight: 400;
       font-size: 1.02rem;
+      line-height: 1;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       white-space: nowrap;
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--ink);
     }
 
     .spine-date {
-      flex: 0 0 auto;
+      position: absolute;
+      bottom: 13px;
+      left: 50%;
+      transform: translateX(-50%);
       font-family: var(--font-gotham);
       font-weight: 600;
       font-size: 0.7rem;
-      letter-spacing: 0.03em;
       line-height: 1;
+      letter-spacing: 0.03em;
       color: var(--ink);
       white-space: nowrap;
     }
@@ -485,6 +490,10 @@
       .ticket-card {
         height: 270px;
         max-width: 100%;
+      }
+
+      .ticket-spine {
+        height: 270px;
       }
 
       #shelf-film,
@@ -728,7 +737,8 @@
       });
 
       const latest = rounds[0];
-      const gStamp = formatStamp(latest.short_date || latest.date, "3/15"); if (gStamp) document.getElementById("golf-date").textContent = gStamp;
+      const gStamp = formatStamp(latest.short_date || latest.date, "3/15");
+      if (gStamp) document.getElementById("golf-date").textContent = gStamp;
 
       const imgEl = document.getElementById("golf-image");
       if (latest.image) {
