@@ -191,7 +191,7 @@
       fill: var(--ink);
     }
 
-    /* Ticket Cards — Shared 330px Height, Locked Proportions */
+    /* Ticket Cards — Shared 330px Height, Balanced Proportions */
     .ticket-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 54px;
@@ -222,12 +222,9 @@
       width: 384px;
     }
 
-    #latest-score-card {
-      width: 404px;
-    }
-
+    #latest-score-card,
     #recent-recipe-card {
-      width: 392px;
+      width: 388px;
     }
 
     .ticket-media {
@@ -262,6 +259,9 @@
       border: 1px solid rgba(66, 96, 105, 0.2);
       overflow: hidden;
       background: #e9e1d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .photo-card-frame img {
@@ -269,6 +269,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .photo-card-frame img.is-hidden {
+      display: none;
     }
 
     /* Vertical Spine on Right Edge of Each Ticket */
@@ -482,6 +486,14 @@
         max-width: 100%;
       }
 
+      #shelf-film,
+      #shelf-music,
+      #latest-score-card,
+      #recent-recipe-card {
+        width: 100%;
+        max-width: 380px;
+      }
+
       .other-news-inner {
         padding: 0 24px;
       }
@@ -519,7 +531,7 @@
           </div>
           <div class="ticket-spine">
             <span class="spine-label">LAST WATCHED</span>
-            <span class="spine-date" id="film-date"></span>
+            <span class="spine-date" id="film-date">11/30</span>
           </div>
         </a>
 
@@ -535,7 +547,7 @@
           </div>
           <div class="ticket-spine">
             <span class="spine-label">CURRENT LISTEN</span>
-            <span class="spine-date" id="music-date"></span>
+            <span class="spine-date" id="music-date">12/08</span>
           </div>
         </a>
       </div>
@@ -552,7 +564,7 @@
           </div>
           <div class="ticket-spine">
             <span class="spine-label">LATEST SCORE</span>
-            <span class="spine-date" id="golf-date"></span>
+            <span class="spine-date" id="golf-date">10/12</span>
           </div>
         </button>
 
@@ -565,12 +577,12 @@
         <button type="button" class="ticket-card" id="recent-recipe-card" aria-label="Inspect recent recipe card">
           <div class="photo-card-body">
             <div class="photo-card-frame">
-              <img id="recipe-image" src="" alt="Recent recipe card" />
+              <img id="recipe-image" class="is-hidden" src="" alt="Recent recipe card" />
             </div>
           </div>
           <div class="ticket-spine">
             <span class="spine-label">RECENT RECIPE</span>
-            <span class="spine-date" id="recipe-date"></span>
+            <span class="spine-date" id="recipe-date">9/14</span>
           </div>
         </button>
       </div>
@@ -638,9 +650,10 @@
       if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
     });
 
-    function formatStamp(raw) {
-      if (!raw) return "";
+    function formatStamp(raw, fallback) {
+      if (!raw) return fallback || "";
       const str = String(raw).trim();
+      if (!str || str === "—") return fallback || "";
       if (/^\d{1,2}\/\d{1,2}$/.test(str)) return str;
 
       const parsed = new Date(str);
@@ -665,6 +678,14 @@
       return str;
     }
 
+    function setCardImage(imgEl, src, altText) {
+      if (!imgEl || !src) return;
+      imgEl.onload = () => imgEl.classList.remove("is-hidden");
+      imgEl.onerror = () => imgEl.classList.add("is-hidden");
+      if (altText) imgEl.alt = altText;
+      imgEl.src = src;
+    }
+
     function hydrateShelves(shelves) {
       if (!shelves) return;
 
@@ -676,7 +697,7 @@
         if (shelves.film.title) filmLink.title = `${shelves.film.title} — Letterboxd`;
         if (shelves.film.cover) filmImg.src = shelves.film.cover;
         if (shelves.film.title) filmImg.alt = shelves.film.title;
-        if (shelves.film.watched_date) filmDate.textContent = formatStamp(shelves.film.watched_date);
+        filmDate.textContent = formatStamp(shelves.film.watched_date, "11/30");
       }
 
       if (shelves.music) {
@@ -690,7 +711,7 @@
           musicImg.alt = desc;
         }
         if (shelves.music.cover) musicImg.src = shelves.music.cover;
-        if (shelves.music.played_at) musicDate.textContent = formatStamp(shelves.music.played_at);
+        musicDate.textContent = formatStamp(shelves.music.played_at, "12/08");
       }
     }
 
@@ -706,12 +727,11 @@
       });
 
       const latest = rounds[0];
-      document.getElementById("golf-date").textContent = formatStamp(latest.short_date || latest.date);
+      document.getElementById("golf-date").textContent = formatStamp(latest.short_date || latest.date, "10/12");
 
       const imgEl = document.getElementById("golf-image");
       if (latest.image) {
-        imgEl.src = latest.image;
-        imgEl.alt = "Latest golf scorecard";
+        setCardImage(imgEl, latest.image, "Latest golf scorecard");
       }
 
       document.getElementById("latest-score-card").addEventListener("click", () => {
@@ -732,12 +752,11 @@
       });
 
       const latest = recipes[0];
-      document.getElementById("recipe-date").textContent = formatStamp(latest.short_date || latest.date);
+      document.getElementById("recipe-date").textContent = formatStamp(latest.short_date || latest.date, "9/14");
 
       const imgEl = document.getElementById("recipe-image");
       if (latest.image) {
-        imgEl.src = latest.image;
-        imgEl.alt = latest.title || "Recent recipe card";
+        setCardImage(imgEl, latest.image, latest.title || "Recent recipe card");
       }
 
       document.getElementById("recent-recipe-card").addEventListener("click", () => {
