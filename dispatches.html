@@ -173,11 +173,12 @@
       fill: var(--ink);
     }
 
-    /* Ticket Cards (Image Left + Cream Spine Right) */
+    /* Uniform Ticket Cards Across All Four Slots */
     .ticket-card {
       display: grid;
-      grid-template-columns: 1fr 54px;
-      height: 365px;
+      grid-template-columns: minmax(0, 1fr) 54px;
+      width: 100%;
+      height: 350px;
       background-color: var(--bg);
       color: var(--ink);
       text-decoration: none;
@@ -199,11 +200,37 @@
       position: relative;
       width: 100%;
       height: 100%;
+      min-width: 0;
       overflow: hidden;
       background-color: #2c3e44;
     }
 
     .ticket-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Framed Photo Body for Scorecard & Recipe Cards (Identical Proportions) */
+    .photo-card-body {
+      background-color: var(--bg);
+      padding: 18px;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      display: flex;
+    }
+
+    .photo-card-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(66, 96, 105, 0.2);
+      overflow: hidden;
+      background: #e9e1d7;
+    }
+
+    .photo-card-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -243,107 +270,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.04em;
       color: var(--ink-soft);
-    }
-
-    /* Golf Scorecard Ticket Interior */
-    .scorecard-body {
-      background-color: var(--bg);
-      padding: 20px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-    }
-
-    .scorecard-header {
-      margin-bottom: 12px;
-    }
-
-    .course-name {
-      font-family: var(--font-gotham);
-      font-weight: 400;
-      font-size: 1.38rem;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      margin-bottom: 6px;
-      line-height: 1.15;
-    }
-
-    .score-stats {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .score-main {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .score-total {
-      font-family: var(--font-gotham);
-      font-weight: 700;
-      font-size: 1.48rem;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .score-par {
-      font-family: var(--font-gotham);
-      font-weight: 400;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-
-    .score-splits {
-      font-family: var(--font-gotham);
-      font-weight: 400;
-      font-size: 0.72rem;
-      line-height: 1.35;
-      color: var(--ink-soft);
-      text-align: right;
-    }
-
-    .scorecard-photo-frame {
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-      border: 1px solid rgba(66, 96, 105, 0.2);
-      overflow: hidden;
-      background: #e9e1d7;
-    }
-
-    .scorecard-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Recipe Ticket Interior */
-    .recipe-body {
-      background-color: var(--bg);
-      padding: 18px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .recipe-photo-frame {
-      width: 100%;
-      height: 100%;
-      border: 1px solid rgba(66, 96, 105, 0.2);
-      overflow: hidden;
-      background: #e9e1d7;
-    }
-
-    .recipe-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      white-space: nowrap;
     }
 
     /* Bottom Section: IN OTHER NEWS... */
@@ -543,7 +470,7 @@
           </div>
           <div class="ticket-spine">
             <span class="spine-label">LAST WATCHED</span>
-            <span class="spine-date" id="film-date">11/30</span>
+            <span class="spine-date" id="film-date"></span>
           </div>
         </a>
 
@@ -559,7 +486,7 @@
           </div>
           <div class="ticket-spine">
             <span class="spine-label">CURRENT LISTEN</span>
-            <span class="spine-date" id="music-date">12/08</span>
+            <span class="spine-date" id="music-date"></span>
           </div>
         </a>
       </div>
@@ -569,26 +496,14 @@
     <section class="band band--plum" aria-label="Latest Golf Score and Recent Recipe">
       <div class="band-grid">
         <button type="button" class="ticket-card" id="latest-score-card" aria-label="Inspect latest golf scorecard">
-          <div class="scorecard-body">
-            <div class="scorecard-header">
-              <div class="course-name" id="golf-course">Course Name</div>
-              <div class="score-stats">
-                <div class="score-main">
-                  <span class="score-total" id="golf-score">88</span>
-                  <span class="score-par" id="golf-par">Par 72</span>
-                </div>
-                <div class="score-splits" id="golf-splits">
-                  Front: 44<br />Back: 44
-                </div>
-              </div>
-            </div>
-            <div class="scorecard-photo-frame">
-              <img id="golf-image" src="" alt="Golf scorecard" />
+          <div class="photo-card-body">
+            <div class="photo-card-frame">
+              <img id="golf-image" src="" alt="Latest golf scorecard" />
             </div>
           </div>
           <div class="ticket-spine">
             <span class="spine-label">LATEST SCORE</span>
-            <span class="spine-date" id="golf-date">10/12</span>
+            <span class="spine-date" id="golf-date"></span>
           </div>
         </button>
 
@@ -599,14 +514,14 @@
         </div>
 
         <button type="button" class="ticket-card" id="recent-recipe-card" aria-label="Inspect recent recipe card">
-          <div class="recipe-body">
-            <div class="recipe-photo-frame">
-              <img id="recipe-image" src="" alt="Handwritten recipe card" />
+          <div class="photo-card-body">
+            <div class="photo-card-frame">
+              <img id="recipe-image" src="" alt="Recent recipe card" />
             </div>
           </div>
           <div class="ticket-spine">
             <span class="spine-label">RECENT RECIPE</span>
-            <span class="spine-date" id="recipe-date">9/14</span>
+            <span class="spine-date" id="recipe-date"></span>
           </div>
         </button>
       </div>
@@ -674,10 +589,18 @@
       if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
     });
 
-    function toShortDate(raw) {
+    function formatStamp(raw) {
       if (!raw) return "";
       const str = String(raw).trim();
       if (/^\d{1,2}\/\d{1,2}$/.test(str)) return str;
+
+      const parsed = new Date(str);
+      if (!Number.isNaN(parsed.getTime()) && /\d{1,2}:\d{2}/.test(str)) {
+        const md = `${parsed.getMonth() + 1}/${String(parsed.getDate()).padStart(2, "0")}`;
+        const time = parsed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        return `${md} · ${time}`;
+      }
+
       const months = {
         jan: "1", feb: "2", mar: "3", apr: "4", may: "5", jun: "6",
         jul: "7", aug: "8", sep: "9", oct: "10", nov: "11", dec: "12"
@@ -704,7 +627,7 @@
         if (shelves.film.title) filmLink.title = `${shelves.film.title} — Letterboxd`;
         if (shelves.film.cover) filmImg.src = shelves.film.cover;
         if (shelves.film.title) filmImg.alt = shelves.film.title;
-        if (shelves.film.watched_date) filmDate.textContent = toShortDate(shelves.film.watched_date);
+        if (shelves.film.watched_date) filmDate.textContent = formatStamp(shelves.film.watched_date);
       }
 
       if (shelves.music) {
@@ -718,7 +641,7 @@
           musicImg.alt = desc;
         }
         if (shelves.music.cover) musicImg.src = shelves.music.cover;
-        if (shelves.music.played_at) musicDate.textContent = toShortDate(shelves.music.played_at);
+        if (shelves.music.played_at) musicDate.textContent = formatStamp(shelves.music.played_at);
       }
     }
 
@@ -728,25 +651,18 @@
         if (r.image) {
           galleryItems.push({
             src: r.image,
-            caption: `${r.course || "Golf Round"} — ${r.score || ""} (${r.date || ""})`.trim()
+            caption: r.title || r.date || "Golf Scorecard"
           });
         }
       });
 
       const latest = rounds[0];
-      document.getElementById("golf-course").textContent = latest.course || "Course Name";
-      document.getElementById("golf-score").textContent = latest.score && latest.score !== "—" ? latest.score : "88";
-      document.getElementById("golf-par").textContent = latest.par && latest.par !== "Par —" ? latest.par : "Par 72";
-
-      const front = latest.front || "44";
-      const back = latest.back || "44";
-      document.getElementById("golf-splits").innerHTML = `Front: ${front}<br />Back: ${back}`;
-      document.getElementById("golf-date").textContent = toShortDate(latest.short_date || latest.date) || "10/12";
+      document.getElementById("golf-date").textContent = formatStamp(latest.short_date || latest.date);
 
       const imgEl = document.getElementById("golf-image");
       if (latest.image) {
         imgEl.src = latest.image;
-        imgEl.alt = `${latest.course || "Golf"} scorecard`;
+        imgEl.alt = "Latest golf scorecard";
       }
 
       document.getElementById("latest-score-card").addEventListener("click", () => {
@@ -761,18 +677,18 @@
         if (rec.image) {
           galleryItems.push({
             src: rec.image,
-            caption: `${rec.title || "Recipe"}${rec.category ? " — " + rec.category : ""}`
+            caption: rec.title || "Recipe Card"
           });
         }
       });
 
       const latest = recipes[0];
-      document.getElementById("recipe-date").textContent = toShortDate(latest.short_date || latest.date) || "9/14";
+      document.getElementById("recipe-date").textContent = formatStamp(latest.short_date || latest.date);
 
       const imgEl = document.getElementById("recipe-image");
       if (latest.image) {
         imgEl.src = latest.image;
-        imgEl.alt = latest.title || "Recent recipe";
+        imgEl.alt = latest.title || "Recent recipe card";
       }
 
       document.getElementById("recent-recipe-card").addEventListener("click", () => {
