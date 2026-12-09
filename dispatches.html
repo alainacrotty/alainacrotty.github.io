@@ -277,34 +277,31 @@
 
     /* Vertical Spine on Right Edge of Each Ticket */
     .ticket-spine {
-      position: relative;
       background-color: var(--bg);
       border-left: 1px solid rgba(66, 96, 105, 0.18);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding: 20px 6px 14px;
+      justify-content: space-between;
+      padding: 18px 6px 14px;
       color: var(--ink);
+      overflow: hidden;
     }
 
     .spine-label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-90deg);
-      transform-origin: center center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
       font-family: var(--font-gotham);
       font-weight: 400;
       font-size: 1.05rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       white-space: nowrap;
+      margin: auto 0;
     }
 
     .spine-date {
-      position: relative;
-      z-index: 1;
+      flex-shrink: 0;
       font-family: var(--font-gotham);
       font-weight: 500;
       font-size: 0.68rem;
