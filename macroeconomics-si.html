@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macroeconomics Supplemental Instruction — Alaina Crotty</title>
+  <meta name="description" content="Principles of Macroeconomics Supplemental Instruction slide decks and practice materials by Alaina Crotty" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe8;
+      --ink: #426069;
+      --ink-soft: rgba(66, 96, 105, 0.78);
+      --rule: rgba(66, 96, 105, 0.22);
+      --underline: rgba(66, 96, 105, 0.45);
+      --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
+      --right-rail: 248px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-garamond);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: 44px 72px 84px;
+    }
+
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      zoom: 1.35;
+    }
+
+    @media (max-width: 1650px) {
+      .page-shell {
+        zoom: 1.24;
+      }
+    }
+
+    @media (max-width: 1380px) {
+      .page-shell {
+        zoom: 1.12;
+      }
+    }
+
+    /* Top Bar — Gotham */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .monogram {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      width: var(--right-rail);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      opacity: 0.65;
+    }
+
+    /* Page Title */
+    .page-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 48px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 14px;
+      opacity: 0.8;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    h1 {
+      font-family: var(--font-gotham);
+      font-weight: 300;
+      font-size: 2.55rem;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .cap-initial {
+      font-size: 1.16em;
+      line-height: 1;
+    }
+
+    .star-sep {
+      display: inline-block;
+      margin: 0 0.42em;
+      font-style: normal;
+      font-size: 0.85em;
+      vertical-align: 0.03em;
+    }
+
+    /* Main Content Layout — Matches Research Page */
+    .entry {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      column-gap: 64px;
+      row-gap: 16px;
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .entry-kicker {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .entry-tags {
+      margin-top: 6px;
+      font-family: var(--font-garamond);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .entry-body h2 {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.56rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .entry-body p {
+      font-family: var(--font-garamond);
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.64;
+      color: var(--ink);
+      margin-bottom: 14px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .data-toggle {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--underline);
+      padding: 0 0 2px;
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .data-toggle:hover {
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
+    }
+
+    .data-drawer {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-left: 2px solid var(--underline);
+      background-color: rgba(66, 96, 105, 0.04);
+    }
+
+    .data-drawer-label {
+      display: block;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    /* Weekly Dropdown List */
+    .week-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+
+    .week-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .week-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 11px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: opacity 0.15s ease;
+    }
+
+    .week-toggle:hover {
+      opacity: 0.72;
+    }
+
+    .week-title {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .week-meta {
+      font-family: var(--font-gotham);
+      font-weight: 500;
+      font-size: 0.64rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .week-chevron {
+      display: inline-block;
+      font-weight: 700;
+      width: 12px;
+      text-align: center;
+    }
+
+    .week-drawer {
+      padding: 8px 4px 18px;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .viewer-caption {
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .viewer-toolbar a {
+      font-family: var(--font-garamond);
+      font-weight: 500;
+      font-size: 0.96rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--underline);
+      padding-bottom: 1px;
+    }
+
+    .viewer-toolbar a:hover {
+      opacity: 0.72;
+      border-bottom-color: var(--ink);
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--rule);
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 28px 56px;
+      }
+
+      .page-shell {
+        zoom: 1;
+      }
+
+      .site-header,
+      .page-hero {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .top-nav {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+      }
+
+      .entry-body p {
+        text-align: left;
+      }
+
+      .viewer-frame-wrap {
+        height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html#about">ABOUT</a>
+        <a href="mailto:alaina.crotty@emory.edu">CONTACT</a>
+        <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div>
+          <a class="back-link" href="index.html">&larr; Index</a>
+          <h1><span class="cap-initial">M</span>ACROECONOMICS <span class="cap-initial">S</span>UPPLEMENTAL <span class="cap-initial">I</span>NSTRUCTION</h1>
+        </div>
+      </section>
+
+      <section class="entry" aria-label="Supplemental Instruction Overview and Slide Decks">
+        <div class="entry-meta">
+          <span class="entry-kicker">Academic Leadership</span>
+          <span class="entry-date">Fall 2026<span class="star-sep">&#10022;</span>Oxford College</span>
+          <span class="entry-tags">ECON 112: Principles of Macroeconomics<span class="star-sep">&#10022;</span>45 Students Across 2 Sections</span>
+        </div>
+
+        <div class="entry-body">
+          <h2>Weekly Review Sessions &amp; Practice Materials</h2>
+          <p>
+            As a Supplemental Instruction (SI) Leader at Emory University&rsquo;s Oxford College, I design and lead weekly collaborative review sessions for 45 undergraduates across two sections of Principles of Macroeconomics. Working closely with faculty, I translate core lecture frameworks—spanning GDP accounting, inflation and unemployment dynamics, aggregate demand and supply, monetary and fiscal policy, and open-economy capital flows—into structured problem sets, graphical walkthroughs, and exam-style practice questions.
+          </p>
+          <p>
+            Browse the weekly session slide decks below or open the compiled semester question bank directly in the embedded viewer.
+          </p>
+
+          <div class="artifact-links">
+            <button type="button" class="data-toggle" aria-expanded="true" aria-controls="si-weekly-drawer">
+              Weekly Session Slide Decks (13 Weeks)
+            </button>
+            <button type="button" class="data-toggle" aria-expanded="false" aria-controls="si-compiled-drawer">
+              Compiled Practice Question Bank (PDF)
+            </button>
+          </div>
+
+          <!-- Drawer 1: Week-by-Week Accordion with Local Slide Viewer -->
+          <div class="data-drawer" id="si-weekly-drawer">
+            <span class="data-drawer-label">Select a Session to Preview Slides</span>
+            <ul class="week-list">
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-01" data-pdf="docs/si/si-session-09-03.pdf">
+                  <span class="week-title">Week 1 — September 3, 2026</span>
+                  <span class="week-meta">Introductory Session &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-01" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 1 — September 3, 2026</span>
+                    <a href="docs/si/si-session-09-03.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-02" data-pdf="docs/si/si-session-09-10.pdf">
+                  <span class="week-title">Week 2 — September 10, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-02" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 2 — September 10, 2026</span>
+                    <a href="docs/si/si-session-09-10.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-03" data-pdf="docs/si/si-session-09-17.pdf">
+                  <span class="week-title">Week 3 — September 17, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-03" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 3 — September 17, 2026</span>
+                    <a href="docs/si/si-session-09-17.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-04" data-pdf="docs/si/si-session-09-24.pdf">
+                  <span class="week-title">Week 4 — September 24, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-04" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 4 — September 24, 2026</span>
+                    <a href="docs/si/si-session-09-24.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-05" data-pdf="docs/si/si-session-10-08.pdf">
+                  <span class="week-title">Week 5 — October 8, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-05" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 5 — October 8, 2026</span>
+                    <a href="docs/si/si-session-10-08.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-06" data-pdf="docs/si/si-session-10-15.pdf">
+                  <span class="week-title">Week 6 — October 15, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-06" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 6 — October 15, 2026</span>
+                    <a href="docs/si/si-session-10-15.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-07" data-pdf="docs/si/si-session-10-22.pdf">
+                  <span class="week-title">Week 7 — October 22, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-07" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 7 — October 22, 2026</span>
+                    <a href="docs/si/si-session-10-22.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-08" data-pdf="docs/si/si-session-10-29.pdf">
+                  <span class="week-title">Week 8 — October 29, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-08" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 8 — October 29, 2026</span>
+                    <a href="docs/si/si-session-10-29.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-09" data-pdf="docs/si/si-session-11-05.pdf">
+                  <span class="week-title">Week 9 — November 5, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-09" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 9 — November 5, 2026</span>
+                    <a href="docs/si/si-session-11-05.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-10" data-pdf="docs/si/si-session-11-12.pdf">
+                  <span class="week-title">Week 10 — November 12, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-10" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 10 — November 12, 2026</span>
+                    <a href="docs/si/si-session-11-12.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-11" data-pdf="docs/si/si-session-11-19.pdf">
+                  <span class="week-title">Week 11 — November 19, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-11" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 11 — November 19, 2026</span>
+                    <a href="docs/si/si-session-11-19.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-12" data-pdf="docs/si/si-session-12-03.pdf">
+                  <span class="week-title">Week 12 — December 3, 2026</span>
+                  <span class="week-meta">Weekly Review Deck &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-12" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 12 — December 3, 2026</span>
+                    <a href="docs/si/si-session-12-03.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+              <li class="week-item">
+                <button type="button" class="week-toggle" aria-expanded="false" aria-controls="si-week-13" data-pdf="docs/si/si-session-12-10-finals-review.pdf">
+                  <span class="week-title">Week 13 — December 10, 2026 (Finals Review)</span>
+                  <span class="week-meta">Comprehensive Final Review &nbsp;<span class="week-chevron">+</span></span>
+                </button>
+                <div class="week-drawer" id="si-week-13" hidden>
+                  <div class="viewer-toolbar">
+                    <span class="viewer-caption">Week 13 — December 10, 2026 (Finals Review)</span>
+                    <a href="docs/si/si-session-12-10-finals-review.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+                  </div>
+                  <div class="viewer-frame-wrap"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Drawer 2: Compiled All SI Questions PDF Viewer -->
+          <div class="data-drawer" id="si-compiled-drawer" hidden>
+            <div class="viewer-toolbar">
+              <span class="viewer-caption">All SI Questions — Full Semester Compilation</span>
+              <a href="docs/si/all-si-questions.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab &nearr;</a>
+            </div>
+            <div class="viewer-frame-wrap" id="compiled-frame-wrap" data-pdf="docs/si/all-si-questions.pdf"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function mountPdfFrame(container, pdfUrl, title) {
+      if (!container || container.querySelector("iframe")) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `${pdfUrl}#view=FitH`;
+      iframe.title = title || "Slide Deck Viewer";
+      iframe.loading = "lazy";
+      container.appendChild(iframe);
+    }
+
+    // Top-level drawers (Weekly Decks vs. Compiled Question Bank)
+    document.querySelectorAll(".data-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const drawer = document.getElementById(btn.getAttribute("aria-controls"));
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        drawer.hidden = isOpen;
+
+        if (!isOpen && drawer.id === "si-compiled-drawer") {
+          const wrap = document.getElementById("compiled-frame-wrap");
+          mountPdfFrame(wrap, wrap.getAttribute("data-pdf"), "All SI Questions");
+        }
+      });
+    });
+
+    // Week-by-week dropdowns with lazy-loaded embedded PDF viewer
+    document.querySelectorAll(".week-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const drawer = document.getElementById(btn.getAttribute("aria-controls"));
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        const chevron = btn.querySelector(".week-chevron");
+
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        drawer.hidden = isOpen;
+        if (chevron) chevron.textContent = isOpen ? "+" : "−";
+
+        if (!isOpen) {
+          const wrap = drawer.querySelector(".viewer-frame-wrap");
+          const title = btn.querySelector(".week-title")?.textContent || "SI Slide Deck";
+          mountPdfFrame(wrap, btn.getAttribute("data-pdf"), title);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
