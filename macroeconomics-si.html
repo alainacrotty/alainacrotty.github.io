@@ -646,12 +646,24 @@
     // Top-level drawers (Weekly Decks vs. Compiled Question Bank)
     document.querySelectorAll(".data-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const drawer = document.getElementById(btn.getAttribute("aria-controls"));
+        const targetId = btn.getAttribute("aria-controls");
+        const drawer = document.getElementById(targetId);
         const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+        // Close the other top-level drawer so the active one is immediately visible
+        document.querySelectorAll(".data-toggle").forEach((otherBtn) => {
+          const otherId = otherBtn.getAttribute("aria-controls");
+          if (otherId !== targetId) {
+            otherBtn.setAttribute("aria-expanded", "false");
+            const otherDrawer = document.getElementById(otherId);
+            if (otherDrawer) otherDrawer.hidden = true;
+          }
+        });
+
         btn.setAttribute("aria-expanded", String(!isOpen));
         drawer.hidden = isOpen;
 
-        if (!isOpen && drawer.id === "si-compiled-drawer") {
+        if (!isOpen && targetId === "si-compiled-drawer") {
           const wrap = document.getElementById("compiled-frame-wrap");
           mountPdfFrame(wrap, wrap.getAttribute("data-pdf"), "All SI Questions");
         }
