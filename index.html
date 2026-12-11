@@ -18,12 +18,12 @@
       --right-rail: 248px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
+    
     html {
       background-color: var(--bg);
       color: var(--ink);
@@ -197,25 +197,7 @@
       border-bottom-color: var(--ink);
     }
 
-    .hero-media {
-      width: var(--right-rail);
-      height: 318px;
-      overflow: hidden;
-      background-color: #e8e0d5;
-      flex-shrink: 0;
-      margin: 0;
-    }
-
-    .hero-media img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 46% 52%;
-      transform: scale(1.12);
-      transform-origin: 46% 52%;
-      filter: saturate(0.82) contrast(0.94) brightness(1.03);
-    }
+    
 
     /* About Section — Gotham Heading + EB Garamond Body */
     .about-section {
@@ -259,11 +241,7 @@
       }
 
       .site-header,
-      .hero-top,
-      .middle-band {
-        flex-direction: column;
-        gap: 24px;
-      }
+      .hero-top
 
       h1 {
         white-space: normal;
@@ -271,11 +249,7 @@
       }
 
       .top-nav,
-      .degree-block,
-      .hero-media {
-        width: 100%;
-        max-width: 280px;
-      }
+      .degree-block
 
       .about-grid {
         grid-template-columns: 1fr;
@@ -328,10 +302,6 @@
           <li><a href="personal.html">Personal</a></li>
           <li><a href="resume.html">Resume</a></li>
         </ul>
-
-        <figure class="hero-media">
-          <img src="images/hero-rooftop.png" alt="Me on a rooftop overlooking city lights at dusk" />
-        </figure>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-heading">
