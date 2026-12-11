@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal — Alaina Crotty</title>
+  <meta name="description" content="Notes, film, music, reading, languages, and favorites — Alaina Crotty" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe8;
+      --ink: #426069;
+      --ink-soft: rgba(66, 96, 105, 0.82);
+      --plum: #534563;
+      --plum-deep: #433751;
+      --rule: rgba(66, 96, 105, 0.24);
+      --font-gotham: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --font-garamond: 'EB Garamond', Garamond, 'Times New Roman', serif;
+      --right-rail: 248px;
+      --container-max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-garamond);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .inner-wrap {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: 56px;
+      padding-right: 56px;
+    }
+
+    .top-chrome {
+      padding-top: 44px;
+      padding-bottom: 34px;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .monogram {
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      width: var(--right-rail);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-gotham);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      opacity: 0.65;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      margin-bottom: 10px;
+      opacity: 0.85;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    h1 {
+      font-family: var(--font-gotham);
+      font-weight: 300;
+      font-size: 2.95rem;
+      line-height: 1.04;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .cap-initial {
+      font-size: 1.16em;
+      line-height: 1;
+    }
+
+    .hero-caption {
+      width: var(--right-rail);
+      font-family: var(--font-garamond);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
+    .band {
+      width: 100%;
+      padding: 48px 0;
+    }
+
+    .band--teal {
+      background-color: var(--ink);
+    }
+
+    .band-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .band-star {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .band-star svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .band--teal .band-star svg {
+      fill: var(--plum);
+    }
+
+    .ticket-card {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 54px;
+      height: 330px;
+      background-color: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(24, 34, 38, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ticket-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(24, 34, 38, 0.22);
+    }
+
+    #shelf-film {
+      width: 274px;
+    }
+
+    #shelf-music {
+      width: 384px;
+    }
+
+    .ticket-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background-color: #2c3e44;
+    }
+
+    .ticket-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ticket-spine {
+      position: relative;
+      display: block;
+      width: 54px;
+      height: 330px;
+      background-color: var(--bg);
+      border-left: 1px solid rgba(66, 96, 105, 0.18);
+      color: var(--ink);
+    }
+
+    .spine-label {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 1.02rem;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .spine-date {
+      position: absolute;
+      bottom: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-gotham);
+      font-weight: 600;
+      font-size: 0.7rem;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .other-news {
+      padding-top: 48px;
+      padding-bottom: 72px;
+    }
+
+    .other-news-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .other-news h2 {
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .other-news-sub {
+      text-align: center;
+      font-family: var(--font-garamond);
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .news-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .news-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 20px;
+      background-color: var(--plum);
+      color: var(--bg);
+      font-family: var(--font-gotham);
+      font-weight: 400;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    a.news-bar:hover {
+      background-color: var(--plum-deep);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 880px) {
+      .inner-wrap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .top-nav {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .hero-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero-caption {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .band-grid {
+        flex-direction: column;
+        gap: 24px;
+        padding: 0 24px;
+      }
+
+      .band-star {
+        padding: 4px 0;
+      }
+
+      .ticket-card {
+        height: 270px;
+        max-width: 100%;
+      }
+
+      .ticket-spine {
+        height: 270px;
+      }
+
+      #shelf-film,
+      #shelf-music {
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .other-news-inner {
+        padding: 0 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-chrome">
+    <div class="inner-wrap">
+      <header class="site-header">
+        <a class="monogram" href="index.html" aria-label="Alaina Crotty Home">AC</a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="index.html#about">ABOUT</a>
+          <a href="mailto:alaina.crotty@emory.edu">CONTACT</a>
+          <a href="https://www.linkedin.com/in/alaina-crotty" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        </nav>
+      </header>
+
+      <a class="back-link" href="index.html">&larr; INDEX</a>
+      <div class="hero-row">
+        <h1><span class="cap-initial">P</span>ERSONAL</h1>
+        <p class="hero-caption">Memos &amp; billets&#8209;doux &mdash; film, music, reading, languages, and favorites.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="band band--teal" aria-label="Last Watched and Current Listen">
+      <div class="band-grid">
+        <a class="ticket-card" id="shelf-film" href="https://letterboxd.com/alainacrotty/" target="_blank" rel="noopener noreferrer" title="View on Letterboxd">
+          <div class="ticket-media">
+            <img id="film-cover" src="images/shelves/last-film.jpg" alt="Last watched film poster" />
+          </div>
+          <div class="ticket-spine">
+            <span class="spine-label">LAST WATCHED</span>
+            <span class="spine-date" id="film-date">11/30</span>
+          </div>
+        </a>
+
+        <div class="band-star" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 2 C34 22, 42 30, 62 32 C42 34, 34 42, 32 62 C30 42, 22 34, 2 32 C22 30, 30 22, 32 2 Z" />
+          </svg>
+        </div>
+
+        <a class="ticket-card" id="shelf-music" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" title="Listen on Spotify">
+          <div class="ticket-media">
+            <img id="music-cover" src="images/shelves/last-music.jpg" alt="Current listen album cover" />
+          </div>
+          <div class="ticket-spine">
+            <span class="spine-label">CURRENT LISTEN</span>
+            <span class="spine-date" id="music-date">12/08</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="other-news" aria-label="In Other News">
+      <div class="other-news-inner">
+        <h2>IN OTHER NEWS...</h2>
+        <p class="other-news-sub">Here&rsquo;s the newspaper i edit for, some of my other happenings, and my current favorites:</p>
+        <div class="news-bars">
+          <a class="news-bar" href="https://www.emorywheel.com/" target="_blank" rel="noopener noreferrer">EMORY WHEEL LINK</a>
+          <div class="news-bar">LANGUAGES I&rsquo;M LEARNING: SPANISH, GAEILGE, FRENCH</div>
+          <div class="news-bar">FAVORITE NOVEL: MRS. DALLOWAY</div>
+          <div class="news-bar">FAVORITE MAGAZINE: ARCHITECTURAL DIGEST</div>
+          <div class="news-bar">FAVORITE ANIMAL: CHEETAH</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function formatStamp(raw, fallback) {
+      if (!raw) return fallback || "";
+      const str = String(raw).trim();
+      if (!str || str === "—") return fallback || "";
+      if (/^\d{1,2}\/\d{1,2}$/.test(str)) return str;
+
+      const parsed = new Date(str);
+      if (!Number.isNaN(parsed.getTime()) && /\d{1,2}:\d{2}/.test(str)) {
+        const md = `${parsed.getMonth() + 1}/${String(parsed.getDate()).padStart(2, "0")}`;
+        const time = parsed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        return `${md} · ${time}`;
+      }
+
+      const months = {
+        jan: "1", feb: "2", mar: "3", apr: "4", may: "5", jun: "6",
+        jul: "7", aug: "8", sep: "9", oct: "10", nov: "11", dec: "12"
+      };
+      const m = str.match(/^([A-Za-z]{3})[a-z]*\s+(\d{1,2})/);
+      if (m && months[m[1].toLowerCase()]) {
+        return `${months[m[1].toLowerCase()]}/${m[2].padStart(2, "0")}`;
+      }
+      const iso = str.match(/^\d{4}-(\d{2})-(\d{2})/);
+      if (iso) {
+        return `${Number(iso[1])}/${iso[2]}`;
+      }
+      return str;
+    }
+
+    function hydrateShelves(shelves) {
+      if (!shelves) return;
+
+      if (shelves.film) {
+        const filmLink = document.getElementById("shelf-film");
+        const filmImg = document.getElementById("film-cover");
+        const filmDate = document.getElementById("film-date");
+        if (shelves.film.url) filmLink.href = shelves.film.url;
+        if (shelves.film.title) filmLink.title = `${shelves.film.title} — Letterboxd`;
+        if (shelves.film.cover) filmImg.src = shelves.film.cover;
+        if (shelves.film.title) filmImg.alt = shelves.film.title;
+        filmDate.textContent = formatStamp(shelves.film.watched_date, "11/30");
+      }
+
+      if (shelves.music) {
+        const musicLink = document.getElementById("shelf-music");
+        const musicImg = document.getElementById("music-cover");
+        const musicDate = document.getElementById("music-date");
+        if (shelves.music.url) musicLink.href = shelves.music.url;
+        if (shelves.music.title) {
+          const desc = [shelves.music.title, shelves.music.context].filter(Boolean).join(" — ");
+          musicLink.title = desc;
+          musicImg.alt = desc;
+        }
+        if (shelves.music.cover) musicImg.src = shelves.music.cover;
+        musicDate.textContent = formatStamp(shelves.music.played_at, "12/08");
+      }
+    }
+
+    fetch("data/shelves.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((shelves) => hydrateShelves(shelves))
+      .catch(() => null);
+  </script>
+</body>
+</html>
