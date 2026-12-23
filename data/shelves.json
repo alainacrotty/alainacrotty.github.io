@@ -1,5 +1,5 @@
 {
-  "updated_at": "Dec 21, 2026",
+  "updated_at": "Dec 23, 2026",
   "film": {
     "title": "Unfrosted",
     "year": "2024",
@@ -9,10 +9,10 @@
     "url": "https://letterboxd.com/alainacrotty/film/unfrosted/"
   },
   "music": {
-    "title": "Confide in Me - Radio Mix",
-    "context": "Kylie Minogue \u00b7 Playlist",
+    "title": "Breakaway",
+    "context": "Kelly Clarkson \u00b7 Playlist",
     "played_at": "Dec 22, 2026",
     "cover": "images/shelves/last-music.jpg",
-    "url": "https://open.spotify.com/track/2NV8AiDpEeLEzOJtWfXfAH"
+    "url": "https://open.spotify.com/track/61Qhe2mHSLhUE04QeK4lkD"
   }
 }
