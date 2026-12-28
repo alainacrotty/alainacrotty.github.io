@@ -1,18 +1,18 @@
 {
-  "updated_at": "Dec 25, 2026",
+  "updated_at": "Dec 27, 2026",
   "film": {
-    "title": "Scrooged",
-    "year": "1988",
-    "watched_date": "Dec 25, 2026",
+    "title": "The Da Vinci Code",
+    "year": "2006",
+    "watched_date": "Dec 27, 2026",
     "rating": "",
     "cover": "images/shelves/last-film.jpg",
-    "url": "https://letterboxd.com/alainacrotty/film/scrooged/"
+    "url": "https://letterboxd.com/alainacrotty/film/the-da-vinci-code/"
   },
   "music": {
-    "title": "Come into My World - Fischerspooner Mix",
-    "context": "Kylie Minogue \u00b7 Playlist",
-    "played_at": "Dec 24, 2026",
+    "title": "Open Arms (just SZA)",
+    "context": "SZA \u00b7 Playlist",
+    "played_at": "Dec 27, 2026",
     "cover": "images/shelves/last-music.jpg",
-    "url": "https://open.spotify.com/track/2LwBlNmiiphrspoFoIZT0T"
+    "url": "https://open.spotify.com/track/0uQHm4CLatNbvDFHt1Ystl"
   }
 }
